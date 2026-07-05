@@ -1747,5 +1747,3 @@ Example
 | cvt | Comment validation token |
 
 ---
-
-End of objects.md
