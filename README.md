@@ -1,580 +1,228 @@
-# GdeBenz Client API Documentation
+GdeBenz Client API Documentation
 
-> **Reverse-engineered client-side API documentation for https://gdebenz.ru**
+Reverse-engineered client-side behavior specification of https://gdebenz.ru
 
-This repository documents the **public client-side JavaScript API** used by the GdeBenz web application.
 
-The documentation is based entirely on analysis of the frontend bundle (`vendor/app.*.js`), browser DevTools, and publicly accessible endpoints.
+Based on DevTools inspection, network tracing and frontend bundle analysis.
 
----
+⚠️ Disclaimer
 
-# Disclaimer
+This project is not affiliated with GdeBenz.
 
-This project is **not affiliated with GdeBenz**.
+This documentation describes observed frontend behavior, not backend implementation.
 
-Everything described here was obtained from publicly available client-side code and publicly accessible HTTP requests.
+All endpoints listed here were inferred from browser network traffic.
 
-No private server code or confidential information was used.
+System Overview
 
----
+The application is a polling-based real-time map system for fuel station availability.
 
-# Overview
+Key properties:
 
-The frontend communicates with the backend exclusively through REST endpoints under:
+No WebSockets
+No server push
+Heavy polling of /api/nearby
+Token-based anonymous voting system
+Multiple unstable runtime token endpoints
+Architecture Model
+Frontend (SPA)
+    ↓ polling loop
+/api/nearby (high frequency)
+/api/stations (viewport-based)
+/api/comments (votes + reports)
+/api/vt + /api/rt (runtime tokens)
+    ↓
+Backend (stateless REST + cache layer + DDoS protection)
+Authentication Model (Anonymous)
 
-```
-/api/*
-```
+There is no user authentication.
 
-The application periodically requests short-lived tokens, downloads nearby stations, submits user reports, retrieves statistics, and updates map information.
+The system relies on:
 
----
-
-# Authentication
-
-The client does **not** use traditional user authentication.
-
-Instead it relies on several anonymous identifiers.
-
-## Visitor Fingerprint
-
-Generated locally:
-
-```javascript
-getFingerprint()
-```
+1. Visitor Fingerprint
 
 Stored in:
 
-```
-localStorage
-gas_cid
-```
+localStorage.gas_cid
 
-Used as:
+Generated via:
 
-```json
-{
-  "fp": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-}
-```
+getFingerprint()
 
----
+Used across all mutation endpoints as:
 
-## VT Token
-
-Endpoint:
-
-```
+fp: "<fingerprint>"
+2. Runtime Token VT
 GET /api/vt
-```
-
-Response:
-
-```json
+Observed behavior
+response time: 0.5s – 9s
+intermittent 504 Gateway Timeout
+frontend retries implicitly
+required for voting
+Response
 {
-  "vt":"xxxxxxxxxxxxxxxx",
-  "ttl":1800
+  "vt": "string",
+  "ttl": 1800
 }
-```
-
-Automatically refreshed every 15 minutes.
-
-Used inside vote requests.
-
----
-
-## RT Token
-
-Endpoint:
-
-```
+Stability
+❌ not reliable under load
+❌ can block voting flow if not cached
+✔ must be reused, not re-fetched per request
+3. Runtime Token RT
 GET /api/rt
-```
-
-Response:
-
-```json
-{
-    "rt":"xxxxxxxxxxxxxxxx"
-}
-```
-
-Used in request headers:
-
-```
+Observed behavior
+fast (<100ms typical)
+occasionally slow spikes
+used as request header
+Usage
 X-RT: <token>
-```
+4. Cloudflare Turnstile (optional)
 
-Automatically refreshed every 10 minutes.
+Used only for selected mutation flows:
 
----
-
-## Cloudflare Turnstile
-
-Vote requests include
-
-```json
-cf
-```
-
-which contains the Turnstile token when enabled.
-
----
-
-## CVT Token
-
-Optional token.
-
-Stored as
-
-```javascript
-window._cvt
-```
-
-Example
-
-```json
-{
-    "osm":"1256947521",
-    "tok":"9d55291b963..."
-}
-```
-
-Added only for selected stations.
-
----
-
-# Main API
-
----
-
-## GET /api/nearby
+cf: "<turnstile-token>"
+Core API Endpoints
+GET /api/nearby
 
 Returns nearby gas stations.
 
 Parameters
-
-| Parameter | Description |
-|------------|-------------|
-| lat | Latitude |
-| lon | Longitude |
-| radius_km | Search radius |
-
+Param	Description
+lat	latitude
+lon	longitude
+radius_km	search radius
+Observed behavior
+high-frequency polling (map drag / state updates)
+duplicate requests are common
+no request deduplication
+_= cache buster often appended
 Example
+/api/nearby?lat=55.75&lon=38.70&radius_km=20
+Characteristics
+✔ fast (10–200ms typical)
+❌ heavily spammed by frontend
+❌ no debounce observed
+GET /api/stations
 
-```
-GET /api/nearby?lat=55.75&lon=37.61&radius_km=20
-```
+Viewport-based station loader.
 
----
+Parameters
+Param	Description
+lat1	bounding box
+lon1	bounding box
+lat2	bounding box
+lon2	bounding box
+Observed behavior
+slow endpoint (1–4s typical)
+occasional 504 under load
+used during map viewport changes
+GET /api/search
 
-## GET /api/search
+Search stations by query.
 
-Search stations.
+?q=lukoil
+GET /api/views
 
-Example
+Aggregated view counters for stations.
 
-```
-GET /api/search?q=лукойл
-```
+GET /api/comments/:osm_id
 
----
+Returns station votes/comments.
 
-## GET /api/stations
-
-Downloads stations inside current viewport.
-
----
-
-## GET /api/views
-
-Returns view statistics.
-
----
-
-## GET /api/trust
-
-Returns trust information.
-
----
-
-## GET /api/cfg
-
-Downloads runtime configuration.
-
----
-
-## GET /api/cities
-
-Returns city list.
-
----
-
-## GET /api/city/live
-
-Returns live city statistics.
-
-Parameters:
-
-```
-lat
-lon
-```
-
----
-
-## GET /api/geoip
-
-Approximate user location.
-
----
-
-## GET /api/reverse-city
-
-Reverse geocoding.
-
----
-
-## GET /api/share
-
-Creates share data.
-
----
-
-## GET /api/share-snapshot
-
-Returns image snapshot.
-
----
-
-## GET /api/pwa
-
-PWA configuration.
-
----
-
-## GET /api/px
-
-Pixel endpoint.
-
----
-
-## GET /api/rum
-
-Real User Metrics.
-
----
-
-# Voting
-
-Endpoint
-
-```
 POST /api/comments
-```
 
-Content-Type
-
-```
-application/json
-```
-
-Example payload
-
-```json
-{
-  "osm_id":"123456789",
-  "name":"Lukoil",
-  "lat":55.75,
-  "lon":37.61,
-  "status":"yes",
-  "text":"",
-  "fp":"fingerprint",
-  "cf":"turnstile",
-  "vt":"token",
-  "cvt":"optional"
-}
-```
-
-Possible statuses
-
-| Value | Meaning |
-|---------|----------|
-| yes | Fuel available |
-| queue | Queue |
-| low | Low fuel |
-| no | No fuel |
-
----
-
-## Vote Responses
-
-### 200
-
-Vote accepted.
-
----
-
-### 403
-
-Region restricted.
-
-Frontend message
-
-```
-Available only from Russia.
-```
-
----
-
-### 409
-
-Duplicate vote.
-
-Possible reason
-
-```
-revote_cooldown
-```
-
----
-
-### 429
-
-Too many requests.
-
----
-
-# Report Station
-
-```
-POST /api/comments/{osm_id}/report
-```
-
-Reports incorrect information.
-
----
-
-# Station Does Not Exist
-
-```
-POST /api/station-not-here
-```
+Vote submission endpoint.
 
 Payload
-
-```json
 {
-    "osm_id":"123456",
-    "visitor_id":"fingerprint"
+  "osm_id": "string",
+  "name": "string",
+  "lat": 0,
+  "lon": 0,
+  "status": "yes|no|queue|low",
+  "text": "",
+  "fp": "fingerprint",
+  "vt": "vt-token",
+  "cf": "turnstile-token"
 }
-```
+Status meanings
+Value	Meaning
+yes	fuel available
+no	no fuel
+queue	queue
+low	low fuel
+Known issues
+requires valid VT token
+may fail if VT expired
+subject to duplicate vote cooldown (409)
+POST /api/share-snapshot
 
----
+Generates station map snapshot image.
 
-# Station Suggestions
-
----
-
-## POST /api/station-suggestions
-
-Submit new station.
-
----
-
-## POST /api/station-suggestions/check
-
-Duplicate detection.
-
----
-
-## GET /api/station-suggestions/mine
-
-Returns user's suggestions.
-
----
-
-## POST /api/station-suggestions/resolve
-
-Resolve station coordinates.
-
----
-
-# Thanks API
-
-```
+slow (2–5s)
+used for sharing UI
 GET /api/thanks
-```
 
-```
-GET /api/thanks/mine
-```
-
----
-
-# Share API
-
-```
-GET /api/share
-```
-
-```
-GET /api/share-snapshot
-```
-
----
-
-# Runtime Tokens
-
-## VT
-
-```
-GET /api/vt
-```
-
-Example
-
-```json
-{
-    "vt":"2f8819c09b094bb48d4aa407",
-    "ttl":1800
-}
-```
-
----
-
-## RT
-
-```
-GET /api/rt
-```
-
-Header helper
-
-```javascript
-{
-    "X-RT": window.__RT
-}
-```
-
----
-
-# Frontend Functions
-
-## submitComment()
-
-Submits user vote.
-
----
-
-## reportStation()
-
-Reports incorrect station.
-
----
-
-## reportNotHere()
-
-Reports missing station.
-
----
-
-## sgSubmit()
-
-Submits station suggestion.
-
----
-
-## vtRefresh()
-
-Refreshes VT token.
-
----
-
-## rtRefresh()
-
-Refreshes RT token.
-
----
-
-## getFingerprint()
-
-Generates persistent visitor fingerprint.
-
----
-
-## loadNearby()
-
-Downloads nearby stations.
-
----
-
-## renderStatusBlock()
-
-Renders station status UI.
-
----
-
-## selectStatus()
-
-Selects vote status.
-
----
-
-## showVoteThanks()
-
-Displays success popup.
-
----
-
-# Local Storage
-
-| Key | Purpose |
-|------|----------|
-| gas_cid | Visitor fingerprint |
-| gas_votes | User votes |
-| gas_votes_t | Vote timestamps |
-| gas_theme | UI theme |
-| gas_impact | User impact score |
-
----
-
-# HTTP Status Codes
-
-| Code | Meaning |
-|--------|---------|
-| 200 | Success |
-| 400 | Invalid request |
-| 403 | Region blocked |
-| 409 | Duplicate vote |
-| 429 | Rate limited |
-| 503 | Service unavailable |
-
----
-
-# Technologies
-
-- Vanilla JavaScript
-- Leaflet
-- Leaflet MarkerCluster
-- Cloudflare Turnstile
-- Yandex Metrica
-- PWA
-- Service Worker
-- Canvas Fingerprinting
-- Crypto API (SHA-256)
-
----
-
-# Notes
-
-This documentation covers the **client-side API** only.
-
-Internal backend logic, database models, moderation workflow, scoring algorithms, and validation mechanisms are not part of this documentation because they are implemented server-side.
-
----
-
-# License
-
-MIT
+User engagement tracking endpoint.
+
+Polling Behavior (IMPORTANT)
+
+The frontend aggressively re-fetches data.
+
+Observed loop:
+/api/nearby → repeated calls every UI update
+/api/stations → triggered on viewport change
+/api/comments → triggered on station focus
+/api/vt → retry-based token fetch
+Issues observed:
+duplicate identical requests
+parallel overlapping requests
+no AbortController usage
+no request deduplication
+cache-busting parameter _= frequently used
+Failure Modes
+/api/vt
+Issue	Behavior
+timeout	504
+slow response	up to 9s
+retry	implicit frontend retry
+/api/stations
+Issue	Behavior
+overload	504
+heavy query	1–4s latency
+Rate Limiting Behavior (Observed)
+no explicit client-side limit
+backend likely protected by DDoS-Guard
+bursts tolerated but throttled server-side
+Storage Model
+Key	Purpose
+gas_cid	fingerprint
+gas_votes	cached votes
+gas_votes_t	timestamps
+gas_theme	UI theme
+gas_impact	user score
+Technologies (Observed)
+Vanilla JS SPA
+Leaflet map engine
+Marker clustering
+DDoS-Guard protection layer
+Yandex Metrica tracking
+Cloudflare Turnstile
+Service Worker caching
+Heavy polling architecture (no push channel)
+Key Behavioral Summary
+
+This system is best described as:
+
+A polling-heavy real-time map frontend with unstable token-protected mutation layer.
+
+Not:
+
+❌ pure REST API
+❌ stable backend contract
+❌ event-driven system
+Notes
+
+This document describes observed runtime behavior only.
+
+Backend validation rules, ranking algorithms, and moderation logic are not exposed and remain server-side.
