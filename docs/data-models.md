@@ -84,7 +84,7 @@ Returned by `/api/rt`.
 
 ---
 
-## 6. Comment Model (у тебя есть endpoint, но нет полной структуры)
+## 6. Comment Model
 
 ```md
 ## Comment
