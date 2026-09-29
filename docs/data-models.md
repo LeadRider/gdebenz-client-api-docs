@@ -1,29 +1,41 @@
+# Data Models
+
+Payload and response object reference for the GdeBenz client API, derived from observed browser traffic.
+
+> All models describe **observed client-side** payloads. Additional fields may be present server-side.
+
+---
+
 ## Station
 
-Represents a gas station entity returned by `/api/nearby` and `/api/stations`.
+Represents a gas station entity returned by `/api/nearby`, `/api/stations` and `/api/search`.
 
 ### Fields
 
 | Field | Type | Description |
 |------|------|-------------|
-| osm_id | string | OpenStreetMap identifier |
-| name | string | Station name |
-| brand | string | Fuel brand (Lukoil, Shell, etc.) |
-| lat | number | Latitude |
-| lon | number | Longitude |
-| status | object | Aggregated fuel availability |
-| prices | object | Optional fuel prices |
-| updated_at | number | Last update timestamp |
-| distance | number | Distance from query point (nearby only) |
+| `osm_id` | string | OpenStreetMap identifier |
+| `name` | string | Station name |
+| `brand` | string | Fuel brand (Lukoil, Shell, etc.) |
+| `lat` | number | Latitude |
+| `lon` | number | Longitude |
+| `status` | object | Aggregated fuel availability (see below) |
+| `prices` | object | Optional fuel prices |
+| `updated_at` | number | Last update timestamp |
+| `distance` | number | Distance from query point (`/api/nearby` only) |
+
+Extended scoring fields (`confirmations`, `confidenceBase`, `fuels_now`, `limited`, `freshConflict`, etc.) are documented in [Responses](responses.md).
 
 ### Status object
 
 | Field | Type | Meaning |
 |------|------|--------|
-| yes | number | Votes "fuel available" |
-| no | number | Votes "no fuel" |
-| queue | number | Queue reports |
-| low | number | Low fuel reports |
+| `yes` | number | Votes "fuel available" |
+| `no` | number | Votes "no fuel" |
+| `queue` | number | Queue reports |
+| `low` | number | Low fuel reports |
+
+---
 
 ## NearbyResponse
 
@@ -33,9 +45,11 @@ Returned by `/api/nearby`.
 
 | Field | Type | Description |
 |------|------|-------------|
-| stations | Station[] | List of nearby stations |
-| cache | boolean | Whether response is cached |
-| ttl | number | Cache TTL |
+| `stations` | Station[] | List of nearby stations |
+| `cache` | boolean | Whether the response is cached |
+| `ttl` | number | Cache TTL |
+
+---
 
 ## StationsViewportResponse
 
@@ -45,16 +59,22 @@ Returned by `/api/stations`.
 
 | Field | Type |
 |------|------|
-| stations | Station[] |
-| bounds | object |
-| zoom | number |
+| `stations` | Station[] |
+| `bounds` | object |
+| `zoom` | number |
 
+### Bounds object
+
+```json
 {
   "lat1": 0,
   "lon1": 0,
   "lat2": 0,
   "lon2": 0
 }
+```
+
+---
 
 ## VT Token
 
@@ -63,15 +83,12 @@ Returned by `/api/vt`.
 ```json
 {
   "vt": "string",
-  "ttl": number
+  "ttl": 1800
 }
-
+```
 
 ---
 
-## 5. RT Token Model
-
-```md
 ## RT Token
 
 Returned by `/api/rt`.
@@ -80,13 +97,10 @@ Returned by `/api/rt`.
 {
   "rt": "string"
 }
-
+```
 
 ---
 
-## 6. Comment Model
-
-```md
 ## Comment
 
 Used in `/api/comments`.
@@ -95,43 +109,44 @@ Used in `/api/comments`.
 
 | Field | Type |
 |------|------|
-| osm_id | string |
-| name | string |
-| lat | number |
-| lon | number |
-| status | string |
-| text | string |
-| fp | string |
-| vt | string |
-| cvt | string |
-| created_at | number |
-| likes | number (optional) |
-| dislikes | number (optional) |
+| `osm_id` | string |
+| `name` | string |
+| `lat` | number |
+| `lon` | number |
+| `status` | string |
+| `text` | string |
+| `fp` | string |
+| `vt` | string |
+| `cvt` | string |
+| `created_at` | number |
+| `likes` | number (optional) |
+| `dislikes` | number (optional) |
+
+---
 
 ## ViewsResponse
+
+Returned by `/api/views`.
 
 ### Fields
 
 | Field | Type |
 |------|------|
-| views | object |
+| `views` | object |
 
 ### Views object
 
-Map:
+Map of station ID to view count:
 
 ```json
 {
-  "station_id": number,
-  "views": number
+  "station_id": 0,
+  "views": 0
 }
-
+```
 
 ---
 
-## 8. ShareSnapshot Model
-
-```md
 ## ShareSnapshot
 
 Returned by `/api/share-snapshot`.
@@ -140,10 +155,12 @@ Returned by `/api/share-snapshot`.
 
 | Field | Type |
 |------|------|
-| image_url | string |
-| width | number |
-| height | number |
-| osm_id | string |
+| `image_url` | string |
+| `width` | number |
+| `height` | number |
+| `osm_id` | string |
+
+---
 
 ## ThanksResponse
 
@@ -153,28 +170,38 @@ Returned by `/api/thanks` and `/api/thanks/mine`.
 
 | Field | Type |
 |------|------|
-| user_id | string |
-| thanks_count | number |
-| recent | array |
+| `user_id` | string |
+| `thanks_count` | number |
+| `recent` | array |
+
+---
 
 ## GeoIPResponse
+
+Returned by `/api/geoip`.
 
 ### Fields
 
 | Field | Type |
 |------|------|
-| lat | number |
-| lon | number |
-| country | string |
-| city | string |
+| `lat` | number |
+| `lon` | number |
+| `country` | string |
+| `city` | string |
+
+---
 
 ## ReverseCityResponse
 
+Returned by `/api/reverse-city`.
+
 | Field | Type |
 |------|------|
-| city | string |
-| region | string |
-| country | string |
+| `city` | string |
+| `region` | string |
+| `country` | string |
+
+---
 
 ## ConfigResponse
 
@@ -184,22 +211,21 @@ Returned by `/api/cfg`.
 
 | Field | Type |
 |------|------|
-| version | string |
-| features | object |
-| limits | object |
-| endpoints | object |
+| `version` | string |
+| `features` | object |
+| `limits` | object |
+| `endpoints` | object |
+
+---
 
 ## Fingerprint
 
 Generated via `getFingerprint()`.
 
-Stored in:
-- localStorage.gas_cid
+- Stored in `localStorage.gas_cid`.
+- Used in `comments`, `voting` and `suggestions`.
 
-Used in:
-- comments
-- voting
-- suggestions
+---
 
 ## CVT Token (optional)
 
@@ -210,3 +236,4 @@ Structure:
   "osm": "string",
   "tok": "string"
 }
+```
