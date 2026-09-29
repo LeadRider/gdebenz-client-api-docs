@@ -409,7 +409,11 @@ Uses the same payload as the suggestion endpoint.
 POST /api/station-suggestions/resolve
 ```
 
-Moderator endpoint.
+Internal / moderator endpoint used to resolve a pending station suggestion.
+
+Request body not observed in public traffic. Likely carries a suggestion identifier and an accept/reject decision.
+
+See [Endpoints](endpoints.md) for details.
 
 ---
 

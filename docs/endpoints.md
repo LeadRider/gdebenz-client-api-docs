@@ -481,9 +481,37 @@ Purpose
 
 # POST /api/station-suggestions/resolve
 
-Internal endpoint used during suggestion resolution.
+Internal / moderator endpoint used to resolve a pending station suggestion.
 
-Observed in client code but server behavior is unknown.
+## Request
+
+```http
+POST /api/station-suggestions/resolve
+```
+
+Referenced in the client bundle, but no user-facing UI flow was observed invoking it during normal operation.
+
+## Request Body
+
+Not observed in traffic.
+
+Based on the surrounding suggestion layer, it most likely carries a suggestion identifier and a resolution decision (accept / reject), possibly alongside a moderator token.
+
+## Authentication
+
+Unknown.
+
+If it is a moderator-only endpoint it likely requires a privileged token rather than the anonymous `fp` / `vt` / `rt` set used by public mutation endpoints.
+
+## Response
+
+Not observed.
+
+## Notes
+
+- Marked as an internal endpoint in the client code.
+- Server behavior cannot be determined from public client-side inspection alone.
+- Listed here for completeness of the discovered endpoint surface.
 
 ---
 

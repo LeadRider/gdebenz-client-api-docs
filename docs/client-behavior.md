@@ -19,7 +19,7 @@ The GdeBenz frontend is implemented as a **Single Page Application (SPA)**.
 
 All user interaction is handled without full page reloads.
 
-The client maintains its own runtime state and synchronizes it with the backend using HTTP requests. SPA applications commonly follow this event-driven rendering model. :contentReference[oaicite:0]{index=0}
+The client maintains its own runtime state and synchronizes it with the backend using HTTP requests. SPA applications commonly follow this event-driven rendering model.
 
 ---
 
@@ -235,7 +235,7 @@ Observed polling endpoints
 
 No persistent communication channel was observed.
 
-Updates rely entirely on repeated HTTP requests rather than WebSockets or Server-Sent Events. :contentReference[oaicite:1]{index=1}
+Updates rely entirely on repeated HTTP requests rather than WebSockets or Server-Sent Events.
 
 ---
 

@@ -654,21 +654,28 @@ depending on available data.
 
 ---
 
-# Unknown Fields
+# Extended Station Fields
 
-Several endpoints return additional fields that are not yet fully documented.
+Station payloads returned by `/api/nearby`, `/api/stations`, and `/api/search` carry additional fields beyond the minimal station object.
 
-Examples
+| Field | Type | Description |
+|---------|------|-------------|
+| `confirmations` | integer | Total number of historical confirmations |
+| `confirmationsFresh` | integer | Confirmations within the recent freshness window |
+| `confidenceBase` | integer | Backend trust/confidence score |
+| `realCount` | integer | Underlying raw report count used for scoring |
+| `updated` | unix timestamp | Timestamp of the last accepted report |
+| `fuels_now` | string | Comma-separated list of currently available fuel grades (e.g. `92,95,98,DT`) |
+| `limited` | boolean | Fuel limitation / restriction warning |
+| `freshConflict` | object \| null | Most recent contradicting report, if any |
+| `distance_km` | number | Distance from the query origin (`/api/nearby` only) |
 
-- confidenceBase
-- freshConflict
-- limited
-- realCount
-- fuels_now
-- updated
-- confirmationsFresh
+Notes
 
-These fields are currently under investigation and may be documented in future revisions.
+- `updated` may be serialized as a unix timestamp (number) or an ISO string depending on the endpoint.
+- `freshConflict` is `null` when no conflicting report is present, otherwise an object such as `{"status":"no","ageMin":14}`.
+- `distance_km` is present only on nearby responses.
+- Field presence varies by endpoint and by available data.
 
 ---
 

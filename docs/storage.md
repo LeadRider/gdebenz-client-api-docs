@@ -30,7 +30,7 @@ localStorage.getItem(key)
 localStorage.setItem(key, value)
 ```
 
-Data survives browser restarts unless manually cleared. :contentReference[oaicite:0]{index=0}
+Data survives browser restarts unless manually cleared.
 
 ---
 
@@ -325,4 +325,4 @@ No IndexedDB or WebSQL usage was observed during reverse engineering.
 
 This document describes only client-side browser storage.
 
-Additional session state or persistence mechanisms may exist on the backend and cannot be determined solely through client-side reverse engineering. The persistence characteristics of `localStorage` are defined by the browser's Web Storage API. :contentReference[oaicite:1]{index=1}
+Additional session state or persistence mechanisms may exist on the backend and cannot be determined solely through client-side reverse engineering. The persistence characteristics of `localStorage` are defined by the browser's Web Storage API.

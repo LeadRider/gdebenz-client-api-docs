@@ -23,7 +23,7 @@ No persistent transport mechanisms were observed, including:
 - Server-Sent Events (SSE)
 - WebRTC
 
-Instead, the frontend periodically issues HTTP requests to synchronize application state with the backend. This corresponds to a classic short-polling architecture. :contentReference[oaicite:0]{index=0}
+Instead, the frontend periodically issues HTTP requests to synchronize application state with the backend. This corresponds to a classic short-polling architecture.
 
 ---
 
@@ -409,4 +409,4 @@ The GdeBenz frontend uses a **polling-based synchronization model**.
 
 Instead of maintaining a persistent connection, the client repeatedly requests updated information through REST endpoints.
 
-This architecture is simple and widely compatible, but results in repeated HTTP traffic and occasional duplicate requests during intensive user interaction. :contentReference[oaicite:1]{index=1}
+This architecture is simple and widely compatible, but results in repeated HTTP traffic and occasional duplicate requests during intensive user interaction.

@@ -226,3 +226,30 @@ Notes
 This document describes observed runtime behavior only.
 
 Backend validation rules, ranking algorithms, and moderation logic are not exposed and remain server-side.
+
+Documentation Index
+
+- api.md — API overview and endpoint reference
+- architecture.md — system and layer architecture
+- authentication.md — anonymous auth and token flow
+- changelog.md — version history
+- client-behavior.md — observed client runtime behavior
+- constants.md — frontend constants and enums
+- data-models.md — payload and data model reference
+- endpoints.md — full endpoint reference
+- endpoints-table.md — endpoint/auth quick-reference tables
+- errors.md — error codes and details
+- examples.md — request/response examples
+- functions.md — important frontend functions
+- headers.md — HTTP headers used by the client
+- network-flow.md — request lifecycle and sequencing
+- objects.md — domain object reference
+- polling-behavior.md — polling loop characteristics
+- reliability.md — failure modes and stability notes
+- requests.md — request payload reference
+- responses.md — response format reference
+- reverse-engineering.md — methodology and findings
+- security.md — protection mechanisms
+- state.md — runtime state variables
+- storage.md — browser storage keys
+- tokens.md — token reference

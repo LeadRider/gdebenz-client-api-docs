@@ -569,4 +569,4 @@ The client exhibits the following networking behavior:
 
 This document describes the observed client-side network flow only.
 
-Internal backend routing, database interactions, message queues, load balancers, caching layers, and server-side processing cannot be determined solely through client-side reverse engineering. :contentReference[oaicite:0]{index=0}
+Internal backend routing, database interactions, message queues, load balancers, caching layers, and server-side processing cannot be determined solely through client-side reverse engineering.

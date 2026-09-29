@@ -6,6 +6,35 @@ This project follows the principles of Keep a Changelog and Semantic Versioning 
 
 ---
 
+# [1.1.0] - 2026-09-29
+
+## Documentation Refinement
+
+Expanded and clarified previously incomplete sections.
+
+---
+
+## Changed
+
+### Endpoints
+
+- Expanded `/api/station-suggestions/resolve` into a full endpoint entry (request, authentication, response notes).
+
+### Responses
+
+- Replaced the "Unknown Fields" placeholder with a documented **Extended Station Fields** table (`confirmations`, `confirmationsFresh`, `confidenceBase`, `realCount`, `updated`, `fuels_now`, `limited`, `freshConflict`, `distance_km`).
+
+### Requests
+
+- Clarified the `/api/station-suggestions/resolve` description.
+
+### Repository
+
+- Added a documentation index to `README.md`.
+- Removed stray inline citation artifacts from all docs.
+
+---
+
 # [1.0.0] - 2026-07-05
 
 ## Initial Release

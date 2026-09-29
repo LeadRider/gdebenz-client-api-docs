@@ -370,4 +370,4 @@ The client consistently exhibits the following HTTP characteristics:
 
 This document describes only headers observed from the public web client.
 
-Additional internal headers may exist between the reverse proxy and backend infrastructure and cannot be determined through client-side reverse engineering alone. :contentReference[oaicite:0]{index=0}
+Additional internal headers may exist between the reverse proxy and backend infrastructure and cannot be determined through client-side reverse engineering alone.
