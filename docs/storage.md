@@ -6,7 +6,7 @@ The information was obtained through browser DevTools, frontend JavaScript analy
 
 ---
 
-# Overview
+## Overview
 
 The frontend stores a limited amount of persistent data inside the browser.
 
@@ -19,7 +19,7 @@ No IndexedDB usage was observed during analysis.
 
 ---
 
-# localStorage
+## localStorage
 
 Persistent client-side data is stored using the Web Storage API.
 
@@ -34,9 +34,9 @@ Data survives browser restarts unless manually cleared.
 
 ---
 
-# Observed Keys
+## Observed Keys
 
-## gas_cid
+### gas_cid
 
 Persistent anonymous visitor fingerprint.
 
@@ -61,7 +61,7 @@ Used by:
 
 ---
 
-## gas_votes
+### gas_votes
 
 Stores previously submitted votes.
 
@@ -81,7 +81,7 @@ Purpose:
 
 ---
 
-## gas_votes_t
+### gas_votes_t
 
 Stores vote timestamps.
 
@@ -100,7 +100,7 @@ Purpose:
 
 ---
 
-## gas_theme
+### gas_theme
 
 Stores selected UI theme.
 
@@ -116,7 +116,7 @@ dark
 
 ---
 
-## gas_impact
+### gas_impact
 
 Stores locally cached user impact score.
 
@@ -128,7 +128,7 @@ No server authority was observed.
 
 ---
 
-# Cookies
+## Cookies
 
 The application also relies on HTTP cookies.
 
@@ -149,7 +149,7 @@ Cookies are automatically managed by the browser.
 
 ---
 
-# Runtime Variables
+## Runtime Variables
 
 Some values exist only during the current page session.
 
@@ -180,7 +180,7 @@ Example:
 
 ---
 
-# Session Memory
+## Session Memory
 
 Several values are stored only in JavaScript memory.
 
@@ -197,7 +197,7 @@ These values disappear after page reload.
 
 ---
 
-# Fingerprint Storage
+## Fingerprint Storage
 
 The visitor fingerprint is generated once.
 
@@ -219,7 +219,7 @@ The fingerprint remains stable until browser storage is cleared.
 
 ---
 
-# Token Storage
+## Token Storage
 
 RT token
 
@@ -239,7 +239,7 @@ They are not permanently stored in localStorage.
 
 ---
 
-# Vote Cache
+## Vote Cache
 
 After submitting a vote the frontend immediately updates local state.
 
@@ -265,7 +265,7 @@ This improves responsiveness before subsequent synchronization with the backend.
 
 ---
 
-# Clearing Storage
+## Clearing Storage
 
 Removing browser storage resets local client state.
 
@@ -280,7 +280,7 @@ Server-side data remains unaffected.
 
 ---
 
-# Storage Lifetime
+## Storage Lifetime
 
 | Storage | Lifetime |
 |----------|----------|
@@ -290,7 +290,7 @@ Server-side data remains unaffected.
 
 ---
 
-# Security
+## Security
 
 No sensitive credentials were observed in client storage.
 
@@ -306,7 +306,7 @@ Authentication relies on short-lived runtime tokens obtained from the backend.
 
 ---
 
-# Observed Characteristics
+## Observed Characteristics
 
 The frontend uses browser storage for:
 
@@ -321,7 +321,7 @@ No IndexedDB or WebSQL usage was observed during reverse engineering.
 
 ---
 
-# Notes
+## Notes
 
 This document describes only client-side browser storage.
 

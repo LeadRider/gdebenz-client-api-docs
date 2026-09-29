@@ -6,38 +6,38 @@ This project follows the principles of Keep a Changelog and Semantic Versioning 
 
 ---
 
-# [1.1.0] - 2026-09-29
+## [1.1.0] - 2026-09-29
 
-## Documentation Refinement
+### Documentation Refinement
 
 Expanded and clarified previously incomplete sections.
 
 ---
 
-## Changed
+### Changed
 
-### Endpoints
+#### Endpoints
 
 - Expanded `/api/station-suggestions/resolve` into a full endpoint entry (request, authentication, response notes).
 
-### Responses
+#### Responses
 
 - Replaced the "Unknown Fields" placeholder with a documented **Extended Station Fields** table (`confirmations`, `confirmationsFresh`, `confidenceBase`, `realCount`, `updated`, `fuels_now`, `limited`, `freshConflict`, `distance_km`).
 
-### Requests
+#### Requests
 
 - Clarified the `/api/station-suggestions/resolve` description.
 
-### Repository
+#### Repository
 
 - Added a documentation index to `README.md`.
 - Removed stray inline citation artifacts from all docs.
 
 ---
 
-# [1.0.0] - 2026-07-05
+## [1.0.0] - 2026-07-05
 
-## Initial Release
+### Initial Release
 
 First public documentation release of the unofficial **GdeBenz Client API**.
 
@@ -45,9 +45,9 @@ This release documents the browser-side API discovered through JavaScript analys
 
 ---
 
-## Added
+### Added
 
-### API Endpoints
+#### API Endpoints
 
 Documented all currently discovered endpoints.
 
@@ -82,7 +82,7 @@ Including:
 
 ---
 
-### Authentication
+#### Authentication
 
 Documented browser authentication system.
 
@@ -98,7 +98,7 @@ Including:
 
 ---
 
-### Browser Tokens
+#### Browser Tokens
 
 Documented:
 
@@ -111,7 +111,7 @@ Documented:
 
 ---
 
-### JavaScript Functions
+#### JavaScript Functions
 
 Documented important browser functions.
 
@@ -130,7 +130,7 @@ Including:
 
 ---
 
-### Request Objects
+#### Request Objects
 
 Documented payload structures.
 
@@ -174,7 +174,7 @@ Report object
 
 ---
 
-### Response Objects
+#### Response Objects
 
 Documented common responses.
 
@@ -211,7 +211,7 @@ Trust data
 
 ---
 
-### Error Codes
+#### Error Codes
 
 Documented HTTP responses.
 
@@ -235,7 +235,7 @@ Including:
 
 ---
 
-### Browser Storage
+#### Browser Storage
 
 Documented LocalStorage keys.
 
@@ -253,7 +253,7 @@ geo_primed
 
 ---
 
-### Security
+#### Security
 
 Documented protection mechanisms.
 
@@ -277,7 +277,7 @@ Device identification
 
 ---
 
-### Reverse Engineering Notes
+#### Reverse Engineering Notes
 
 Added documentation describing:
 
@@ -297,7 +297,7 @@ endpoint discovery
 
 ---
 
-### Repository Documentation
+#### Repository Documentation
 
 Added:
 
@@ -327,7 +327,7 @@ CHANGELOG.md
 
 ---
 
-## Notes
+### Notes
 
 This repository documents **client-side behavior only**.
 

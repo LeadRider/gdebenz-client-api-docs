@@ -6,7 +6,7 @@ The information presented here is based entirely on client-side reverse engineer
 
 ---
 
-# Overview
+## Overview
 
 The application is a single-page web application (SPA) that communicates exclusively through HTTPS.
 
@@ -20,7 +20,7 @@ Most requests exchange JSON payloads, while some endpoints return images or othe
 
 ---
 
-# Startup Flow
+## Startup Flow
 
 A typical page load follows this sequence:
 
@@ -70,7 +70,7 @@ Render map
 
 ---
 
-# Initial Requests
+## Initial Requests
 
 Immediately after startup the client typically requests:
 
@@ -90,7 +90,7 @@ Depending on the current page and viewport, additional requests may be issued.
 
 ---
 
-# Authentication Flow
+## Authentication Flow
 
 The client does not perform traditional login.
 
@@ -120,7 +120,7 @@ The generated values are later attached to selected requests.
 
 ---
 
-# Map Flow
+## Map Flow
 
 When the map becomes visible:
 
@@ -148,7 +148,7 @@ Viewport changes trigger additional requests.
 
 ---
 
-# Nearby Flow
+## Nearby Flow
 
 Nearby stations are requested using:
 
@@ -184,7 +184,7 @@ Refresh UI
 
 ---
 
-# Viewport Updates
+## Viewport Updates
 
 Zooming or panning the map causes:
 
@@ -208,7 +208,7 @@ Only stations inside the visible area are requested.
 
 ---
 
-# Voting Flow
+## Voting Flow
 
 Submitting a station status follows this sequence:
 
@@ -250,7 +250,7 @@ Update station UI
 
 ---
 
-# Station Details
+## Station Details
 
 Opening a station may generate additional requests.
 
@@ -278,7 +278,7 @@ Render station details
 
 ---
 
-# Reporting Flow
+## Reporting Flow
 
 Reporting incorrect station information:
 
@@ -296,7 +296,7 @@ Receive confirmation
 
 ---
 
-# Station Suggestion Flow
+## Station Suggestion Flow
 
 Adding a missing station:
 
@@ -322,7 +322,7 @@ Confirmation
 
 ---
 
-# Share Flow
+## Share Flow
 
 Sharing a station:
 
@@ -344,7 +344,7 @@ Generate share link
 
 ---
 
-# Thanks Flow
+## Thanks Flow
 
 Displaying vote acknowledgements:
 
@@ -362,7 +362,7 @@ Render thanks information
 
 ---
 
-# Statistics Flow
+## Statistics Flow
 
 View counters are requested independently.
 
@@ -384,7 +384,7 @@ Update UI
 
 ---
 
-# Token Refresh Flow
+## Token Refresh Flow
 
 RT token:
 
@@ -418,7 +418,7 @@ Both refresh independently.
 
 ---
 
-# Polling Flow
+## Polling Flow
 
 Several requests are repeated periodically.
 
@@ -438,7 +438,7 @@ Polling continues while the application remains open.
 
 ---
 
-# Parallel Requests
+## Parallel Requests
 
 Multiple requests may execute simultaneously.
 
@@ -460,7 +460,7 @@ The client does not require sequential execution.
 
 ---
 
-# Error Recovery
+## Error Recovery
 
 Temporary failures do not stop the application.
 
@@ -486,7 +486,7 @@ Other requests continue normally.
 
 ---
 
-# Cache Busting
+## Cache Busting
 
 Some requests include a timestamp parameter.
 
@@ -500,7 +500,7 @@ This prevents stale cached responses.
 
 ---
 
-# External Requests
+## External Requests
 
 Besides the API, the frontend communicates with several external services.
 
@@ -520,7 +520,7 @@ These services are independent from the primary REST API.
 
 ---
 
-# High-Level Communication Diagram
+## High-Level Communication Diagram
 
 ```
 Browser
@@ -547,7 +547,7 @@ Frontend Application
 
 ---
 
-# Observed Characteristics
+## Observed Characteristics
 
 The client exhibits the following networking behavior:
 
@@ -565,7 +565,7 @@ The client exhibits the following networking behavior:
 
 ---
 
-# Notes
+## Notes
 
 This document describes the observed client-side network flow only.
 

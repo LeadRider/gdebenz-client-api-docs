@@ -6,7 +6,7 @@ The information below is based on reverse engineering of the client application 
 
 ---
 
-# Error Response Format
+## Error Response Format
 
 Most endpoints return JSON errors in the following format.
 
@@ -20,7 +20,7 @@ Some endpoints may return an empty body.
 
 ---
 
-# HTTP Status Codes
+## HTTP Status Codes
 
 | Status | Meaning |
 |---------|---------|
@@ -44,7 +44,7 @@ Some endpoints may return an empty body.
 
 ---
 
-# 200 OK
+## 200 OK
 
 The request completed successfully.
 
@@ -65,7 +65,7 @@ Example body
 
 ---
 
-# 201 Created
+## 201 Created
 
 Returned when a resource is successfully created.
 
@@ -79,7 +79,7 @@ POST /api/station-suggestions
 
 ---
 
-# 204 No Content
+## 204 No Content
 
 Returned when no response body is required.
 
@@ -87,7 +87,7 @@ Not commonly observed.
 
 ---
 
-# 400 Bad Request
+## 400 Bad Request
 
 The request is invalid.
 
@@ -109,7 +109,7 @@ Example
 
 ---
 
-# 401 Unauthorized
+## 401 Unauthorized
 
 No authenticated endpoints were discovered.
 
@@ -117,7 +117,7 @@ This status has not been observed.
 
 ---
 
-# 403 Forbidden
+## 403 Forbidden
 
 Returned when the server refuses to process the request.
 
@@ -145,7 +145,7 @@ Available only from Russia 🇷🇺
 
 ---
 
-# 404 Not Found
+## 404 Not Found
 
 Returned when the requested resource does not exist.
 
@@ -169,7 +169,7 @@ Example
 
 ---
 
-# 405 Method Not Allowed
+## 405 Method Not Allowed
 
 Occurs when using an unsupported HTTP method.
 
@@ -183,7 +183,7 @@ when only POST is supported.
 
 ---
 
-# 409 Conflict
+## 409 Conflict
 
 One of the most common errors.
 
@@ -227,7 +227,7 @@ Other possible response
 
 ---
 
-# 413 Payload Too Large
+## 413 Payload Too Large
 
 Possible response when a submitted comment exceeds server limits.
 
@@ -235,7 +235,7 @@ Not directly observed.
 
 ---
 
-# 415 Unsupported Media Type
+## 415 Unsupported Media Type
 
 Possible when JSON Content-Type is missing.
 
@@ -253,7 +253,7 @@ application/json
 
 ---
 
-# 422 Validation Error
+## 422 Validation Error
 
 Possible validation response.
 
@@ -273,7 +273,7 @@ Example
 
 ---
 
-# 429 Too Many Requests
+## 429 Too Many Requests
 
 Observed frequently.
 
@@ -307,7 +307,7 @@ Too many requests — please try again later.
 
 ---
 
-# 500 Internal Server Error
+## 500 Internal Server Error
 
 Unexpected server error.
 
@@ -321,7 +321,7 @@ Example
 
 ---
 
-# 502 Bad Gateway
+## 502 Bad Gateway
 
 Returned by reverse proxy.
 
@@ -332,7 +332,7 @@ Possible causes
 
 ---
 
-# 503 Service Unavailable
+## 503 Service Unavailable
 
 Observed for disabled functionality.
 
@@ -358,7 +358,7 @@ Example
 
 ---
 
-# 504 Gateway Timeout
+## 504 Gateway Timeout
 
 Returned when the backend does not respond in time.
 
@@ -366,7 +366,7 @@ Not directly observed.
 
 ---
 
-# Vote Errors
+## Vote Errors
 
 Endpoint
 
@@ -387,7 +387,7 @@ Possible responses
 
 ---
 
-# Report Errors
+## Report Errors
 
 Endpoint
 
@@ -407,7 +407,7 @@ Possible responses
 
 ---
 
-# Suggestion Errors
+## Suggestion Errors
 
 Endpoint
 
@@ -428,7 +428,7 @@ Possible responses
 
 ---
 
-# Search Errors
+## Search Errors
 
 Endpoint
 
@@ -447,7 +447,7 @@ Possible responses
 
 ---
 
-# Nearby Errors
+## Nearby Errors
 
 Endpoint
 
@@ -466,7 +466,7 @@ Possible responses
 
 ---
 
-# Token Errors
+## Token Errors
 
 Endpoint
 
@@ -498,7 +498,7 @@ Possible responses
 
 ---
 
-# Cloudflare Errors
+## Cloudflare Errors
 
 Possible responses
 
@@ -509,7 +509,7 @@ Possible responses
 
 ---
 
-# Validation Errors
+## Validation Errors
 
 Common validation failures include
 
@@ -523,7 +523,7 @@ Common validation failures include
 
 ---
 
-# Client Error Handling
+## Client Error Handling
 
 The client displays localized messages instead of raw server errors.
 
@@ -539,7 +539,7 @@ Examples
 
 ---
 
-# Retry Recommendations
+## Retry Recommendations
 
 | Error | Retry |
 |---------|-------|
@@ -555,7 +555,7 @@ Examples
 
 ---
 
-# Observed Error Details
+## Observed Error Details
 
 Known `detail` values observed during analysis include:
 
@@ -570,7 +570,7 @@ Known `detail` values observed during analysis include:
 
 ---
 
-# Notes
+## Notes
 
 Not every endpoint returns every status code listed above.
 

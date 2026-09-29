@@ -6,7 +6,7 @@ Unlike traditional APIs, the gdebenz.ru client API does not use user accounts or
 
 ---
 
-# Overview
+## Overview
 
 The frontend currently uses the following validation mechanisms:
 
@@ -21,7 +21,7 @@ The frontend currently uses the following validation mechanisms:
 
 ---
 
-# VT Token (Vote Token)
+## VT Token (Vote Token)
 
 The Vote Token is a temporary token issued by the server.
 
@@ -78,7 +78,7 @@ window.__VT
 
 ---
 
-# RT Token (Request Token)
+## RT Token (Request Token)
 
 The Request Token is used by selected endpoints.
 
@@ -127,7 +127,7 @@ Refresh interval
 
 ---
 
-# Visitor Fingerprint
+## Visitor Fingerprint
 
 Every client generates a persistent fingerprint.
 
@@ -175,7 +175,7 @@ b41c2fd5f89cb1db94f174d527a84211
 
 ---
 
-# Local Storage
+## Local Storage
 
 The fingerprint is persisted using
 
@@ -200,7 +200,7 @@ geo_primed
 
 ---
 
-# CVT Token
+## CVT Token
 
 Some vote submissions include a CVT token.
 
@@ -235,7 +235,7 @@ Purpose
 
 ---
 
-# Cloudflare Turnstile
+## Cloudflare Turnstile
 
 The frontend supports Cloudflare Turnstile.
 
@@ -262,7 +262,7 @@ Purpose
 
 ---
 
-# Geo Verification
+## Geo Verification
 
 Some submissions include precise GPS coordinates.
 
@@ -292,7 +292,7 @@ GEO_FRESH
 
 ---
 
-# Vote Request
+## Vote Request
 
 Example payload
 
@@ -315,7 +315,7 @@ Example payload
 
 ---
 
-# Token Refresh
+## Token Refresh
 
 Observed refresh intervals
 
@@ -331,7 +331,7 @@ Tokens are also refreshed when
 
 ---
 
-# Rate Limiting
+## Rate Limiting
 
 Observed responses
 
@@ -348,7 +348,7 @@ Try again later.
 
 ---
 
-# Duplicate Protection
+## Duplicate Protection
 
 Duplicate submissions return
 
@@ -370,7 +370,7 @@ This station can only be updated every 4 hours.
 
 ---
 
-# Geographic Restrictions
+## Geographic Restrictions
 
 Observed response
 
@@ -386,7 +386,7 @@ Available only from Russia.
 
 ---
 
-# Security Layers
+## Security Layers
 
 Observed protections
 
@@ -402,7 +402,7 @@ Observed protections
 
 ---
 
-# Authentication Flow
+## Authentication Flow
 
 ```
 Browser
@@ -447,7 +447,7 @@ Accepted / Rejected
 
 ---
 
-# Notes
+## Notes
 
 This documentation describes the publicly observable authentication mechanisms implemented by the frontend application.
 

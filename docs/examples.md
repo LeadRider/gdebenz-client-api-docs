@@ -4,7 +4,7 @@ This document contains practical examples of interacting with the GdeBenz Client
 
 ---
 
-# Contents
+## Contents
 
 - Get Visitor Token
 - Get Report Token
@@ -30,15 +30,15 @@ This document contains practical examples of interacting with the GdeBenz Client
 
 ---
 
-# Get Visitor Token
+## Get Visitor Token
 
-## Request
+### Request
 
 ```http
 GET /api/vt
 ```
 
-## Response
+### Response
 
 ```json
 {
@@ -49,15 +49,15 @@ GET /api/vt
 
 ---
 
-# Get Report Token
+## Get Report Token
 
-## Request
+### Request
 
 ```http
 GET /api/rt
 ```
 
-## Response
+### Response
 
 ```json
 {
@@ -67,15 +67,15 @@ GET /api/rt
 
 ---
 
-# Get Nearby Stations
+## Get Nearby Stations
 
-## Request
+### Request
 
 ```http
 GET /api/nearby?lat=55.75&lon=37.61&radius_km=20
 ```
 
-## Response
+### Response
 
 ```json
 [
@@ -90,15 +90,15 @@ GET /api/nearby?lat=55.75&lon=37.61&radius_km=20
 
 ---
 
-# Search Stations
+## Search Stations
 
-## Request
+### Request
 
 ```http
 GET /api/search?q=лукойл
 ```
 
-## Response
+### Response
 
 ```json
 [
@@ -112,9 +112,9 @@ GET /api/search?q=лукойл
 
 ---
 
-# Submit Vote
+## Submit Vote
 
-## Request
+### Request
 
 ```http
 POST /api/comments
@@ -138,7 +138,7 @@ Content-Type: application/json
 }
 ```
 
-## Success
+### Success
 
 ```http
 HTTP/1.1 200 OK
@@ -146,7 +146,7 @@ HTTP/1.1 200 OK
 
 ---
 
-# Submit Vote Without GPS
+## Submit Vote Without GPS
 
 ```json
 {
@@ -159,7 +159,7 @@ HTTP/1.1 200 OK
 
 ---
 
-# Submit Vote With Fuel Information
+## Submit Vote With Fuel Information
 
 ```json
 {
@@ -173,7 +173,7 @@ HTTP/1.1 200 OK
 
 ---
 
-# Duplicate Vote
+## Duplicate Vote
 
 ```http
 HTTP/1.1 409 Conflict
@@ -187,7 +187,7 @@ HTTP/1.1 409 Conflict
 
 ---
 
-# Forbidden
+## Forbidden
 
 ```http
 HTTP/1.1 403 Forbidden
@@ -195,7 +195,7 @@ HTTP/1.1 403 Forbidden
 
 ---
 
-# Too Many Requests
+## Too Many Requests
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -203,9 +203,9 @@ HTTP/1.1 429 Too Many Requests
 
 ---
 
-# Report Comment
+## Report Comment
 
-## Request
+### Request
 
 ```http
 POST /api/comments/{id}/report
@@ -216,7 +216,7 @@ No request body.
 
 ---
 
-# Report Missing Station
+## Report Missing Station
 
 ```http
 POST /api/station-not-here
@@ -231,7 +231,7 @@ POST /api/station-not-here
 
 ---
 
-# Get Trust
+## Get Trust
 
 ```http
 GET /api/trust
@@ -239,7 +239,7 @@ GET /api/trust
 
 ---
 
-# Get Views
+## Get Views
 
 ```http
 GET /api/views?ids=268902927
@@ -247,7 +247,7 @@ GET /api/views?ids=268902927
 
 ---
 
-# Share Snapshot
+## Share Snapshot
 
 ```http
 POST /api/share-snapshot
@@ -264,7 +264,7 @@ Example body
 
 ---
 
-# Station Suggestion
+## Station Suggestion
 
 ```http
 POST /api/station-suggestions
@@ -283,7 +283,7 @@ POST /api/station-suggestions
 
 ---
 
-# Check Suggestion
+## Check Suggestion
 
 ```http
 POST /api/station-suggestions/check
@@ -301,7 +301,7 @@ POST /api/station-suggestions/check
 
 ---
 
-# My Suggestions
+## My Suggestions
 
 ```http
 GET /api/station-suggestions/mine
@@ -309,7 +309,7 @@ GET /api/station-suggestions/mine
 
 ---
 
-# Resolve Suggestion
+## Resolve Suggestion
 
 ```http
 POST /api/station-suggestions/resolve
@@ -317,7 +317,7 @@ POST /api/station-suggestions/resolve
 
 ---
 
-# Get Thanks
+## Get Thanks
 
 ```http
 GET /api/thanks?osm_id=268902927
@@ -325,7 +325,7 @@ GET /api/thanks?osm_id=268902927
 
 ---
 
-# My Thanks
+## My Thanks
 
 ```http
 GET /api/thanks/mine?fp=18ef73bd09d2fd1aabcc1029384756ab
@@ -333,7 +333,7 @@ GET /api/thanks/mine?fp=18ef73bd09d2fd1aabcc1029384756ab
 
 ---
 
-# Get Configuration
+## Get Configuration
 
 ```http
 GET /api/cfg
@@ -341,7 +341,7 @@ GET /api/cfg
 
 ---
 
-# Cities
+## Cities
 
 ```http
 GET /api/cities
@@ -349,7 +349,7 @@ GET /api/cities
 
 ---
 
-# City Search
+## City Search
 
 ```http
 GET /api/cities?q=Москва
@@ -357,7 +357,7 @@ GET /api/cities?q=Москва
 
 ---
 
-# Reverse City
+## Reverse City
 
 ```http
 GET /api/reverse-city?lat=55.75&lon=37.61
@@ -365,7 +365,7 @@ GET /api/reverse-city?lat=55.75&lon=37.61
 
 ---
 
-# GeoIP
+## GeoIP
 
 ```http
 GET /api/geoip
@@ -373,7 +373,7 @@ GET /api/geoip
 
 ---
 
-# Live City Information
+## Live City Information
 
 ```http
 GET /api/city/live?lat=55.75&lon=37.61
@@ -381,7 +381,7 @@ GET /api/city/live?lat=55.75&lon=37.61
 
 ---
 
-# RUM Metrics
+## RUM Metrics
 
 ```http
 GET /api/rum?fcp=1234
@@ -389,7 +389,7 @@ GET /api/rum?fcp=1234
 
 ---
 
-# PWA Information
+## PWA Information
 
 ```http
 GET /api/pwa
@@ -397,7 +397,7 @@ GET /api/pwa
 
 ---
 
-# Browser Token Refresh
+## Browser Token Refresh
 
 ```javascript
 await vtRefresh();
@@ -406,7 +406,7 @@ console.log(window.__VT);
 
 ---
 
-# Report Token Refresh
+## Report Token Refresh
 
 ```javascript
 await rtRefresh();
@@ -415,7 +415,7 @@ console.log(window.__RT);
 
 ---
 
-# Browser Fingerprint
+## Browser Fingerprint
 
 ```javascript
 const fp = await getFingerprint();
@@ -431,7 +431,7 @@ Example
 
 ---
 
-# Example Fetch Request
+## Example Fetch Request
 
 ```javascript
 const vt = await fetch("/api/vt").then(r => r.json());
@@ -461,7 +461,7 @@ const response = await fetch("/api/comments",{
 
 ---
 
-# Example Error Handling
+## Example Error Handling
 
 ```javascript
 if(response.status===403){
@@ -485,7 +485,7 @@ if(response.status===429){
 
 ---
 
-# Complete Vote Flow
+## Complete Vote Flow
 
 ```
 GET /api/vt
@@ -508,7 +508,7 @@ Refresh Nearby Stations
 
 ---
 
-# Complete Report Flow
+## Complete Report Flow
 
 ```
 GET /api/rt
@@ -525,7 +525,7 @@ POST /api/comments/{id}/report
 
 ---
 
-# Complete Suggestion Flow
+## Complete Suggestion Flow
 
 ```
 Fill Form
@@ -548,7 +548,7 @@ Suggestion Submitted
 
 ---
 
-# Notes
+## Notes
 
 All examples were reconstructed from the production JavaScript client.
 

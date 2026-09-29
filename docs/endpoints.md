@@ -8,7 +8,7 @@ This document describes all HTTP endpoints discovered during reverse engineering
 
 ---
 
-# Base URL
+## Base URL
 
 ```
 https://gdebenz.ru
@@ -16,7 +16,7 @@ https://gdebenz.ru
 
 ---
 
-# Endpoint Summary
+## Endpoint Summary
 
 | Method | Endpoint | Description |
 |---------|----------|-------------|
@@ -48,17 +48,17 @@ https://gdebenz.ru
 
 ---
 
-# GET /api/vt
+## GET /api/vt
 
 Returns a Visitor Token used for vote submission.
 
-## Request
+### Request
 
 ```
 GET /api/vt
 ```
 
-## Response
+### Response
 
 ```json
 {
@@ -75,17 +75,17 @@ window.__VT
 
 ---
 
-# GET /api/rt
+## GET /api/rt
 
 Returns the Report Token.
 
-## Request
+### Request
 
 ```
 GET /api/rt
 ```
 
-## Response
+### Response
 
 ```json
 {
@@ -101,11 +101,11 @@ window.__RT
 
 ---
 
-# GET /api/cfg
+## GET /api/cfg
 
 Downloads runtime configuration.
 
-## Request
+### Request
 
 ```
 GET /api/cfg
@@ -119,11 +119,11 @@ Observed uses
 
 ---
 
-# GET /api/cities
+## GET /api/cities
 
 Searches available cities.
 
-## Request
+### Request
 
 ```
 GET /api/cities?q=moscow
@@ -137,11 +137,11 @@ Parameters
 
 ---
 
-# GET /api/city/live
+## GET /api/city/live
 
 Returns live statistics for a city.
 
-## Request
+### Request
 
 ```
 GET /api/city/live?lat=55.75&lon=37.61
@@ -156,11 +156,11 @@ Parameters
 
 ---
 
-# GET /api/geoip
+## GET /api/geoip
 
 Returns approximate location based on IP.
 
-## Request
+### Request
 
 ```
 GET /api/geoip
@@ -168,11 +168,11 @@ GET /api/geoip
 
 ---
 
-# GET /api/reverse-city
+## GET /api/reverse-city
 
 Reverse geocoding.
 
-## Request
+### Request
 
 ```
 GET /api/reverse-city?lat=55.75&lon=37.61
@@ -187,11 +187,11 @@ Parameters
 
 ---
 
-# GET /api/search
+## GET /api/search
 
 Search stations.
 
-## Request
+### Request
 
 ```
 GET /api/search?q=lukoil
@@ -205,11 +205,11 @@ Parameters
 
 ---
 
-# GET /api/stations
+## GET /api/stations
 
 Loads stations inside map bounds.
 
-## Example
+### Example
 
 ```
 GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
@@ -226,11 +226,11 @@ Parameters
 
 ---
 
-# GET /api/nearby
+## GET /api/nearby
 
 Returns nearby stations.
 
-## Example
+### Example
 
 ```
 GET /api/nearby?lat=55.75&lon=37.70&radius_km=20
@@ -246,7 +246,7 @@ Parameters
 
 ---
 
-# GET /api/views
+## GET /api/views
 
 Returns station view statistics.
 
@@ -258,7 +258,7 @@ GET /api/views?ids=268902927
 
 ---
 
-# GET /api/trust
+## GET /api/trust
 
 Returns trust-related information.
 
@@ -270,7 +270,7 @@ GET /api/trust
 
 ---
 
-# GET /api/share
+## GET /api/share
 
 Returns metadata used for sharing.
 
@@ -282,7 +282,7 @@ GET /api/share?net=telegram
 
 ---
 
-# GET /api/share-snapshot
+## GET /api/share-snapshot
 
 Returns image snapshot for sharing.
 
@@ -294,7 +294,7 @@ GET /api/share-snapshot
 
 ---
 
-# GET /api/pwa
+## GET /api/pwa
 
 Returns Progressive Web App configuration.
 
@@ -306,7 +306,7 @@ GET /api/pwa
 
 ---
 
-# GET /api/px
+## GET /api/px
 
 Internal analytics endpoint.
 
@@ -318,7 +318,7 @@ GET /api/px
 
 ---
 
-# GET /api/rum
+## GET /api/rum
 
 Real User Monitoring endpoint.
 
@@ -336,7 +336,7 @@ Observed metrics
 
 ---
 
-# GET /api/thanks
+## GET /api/thanks
 
 Returns "thanks" information for a station.
 
@@ -348,7 +348,7 @@ GET /api/thanks?osm_id=268902927
 
 ---
 
-# GET /api/thanks/mine
+## GET /api/thanks/mine
 
 Returns current user's thank history.
 
@@ -360,7 +360,7 @@ GET /api/thanks/mine?fp=visitor-id
 
 ---
 
-# GET /api/station-suggestions/mine
+## GET /api/station-suggestions/mine
 
 Returns suggestions submitted by current user.
 
@@ -372,7 +372,7 @@ GET /api/station-suggestions/mine
 
 ---
 
-# POST /api/comments
+## POST /api/comments
 
 Submits a vote.
 
@@ -411,7 +411,7 @@ Possible responses
 
 ---
 
-# POST /api/station-not-here
+## POST /api/station-not-here
 
 Reports that a station no longer exists.
 
@@ -426,7 +426,7 @@ Example
 
 ---
 
-# POST /api/station-suggestions
+## POST /api/station-suggestions
 
 Submits a new station suggestion.
 
@@ -456,7 +456,7 @@ Possible responses
 
 ---
 
-# POST /api/station-suggestions/check
+## POST /api/station-suggestions/check
 
 Checks a station before submission.
 
@@ -479,11 +479,11 @@ Purpose
 
 ---
 
-# POST /api/station-suggestions/resolve
+## POST /api/station-suggestions/resolve
 
 Internal / moderator endpoint used to resolve a pending station suggestion.
 
-## Request
+### Request
 
 ```http
 POST /api/station-suggestions/resolve
@@ -491,23 +491,23 @@ POST /api/station-suggestions/resolve
 
 Referenced in the client bundle, but no user-facing UI flow was observed invoking it during normal operation.
 
-## Request Body
+### Request Body
 
 Not observed in traffic.
 
 Based on the surrounding suggestion layer, it most likely carries a suggestion identifier and a resolution decision (accept / reject), possibly alongside a moderator token.
 
-## Authentication
+### Authentication
 
 Unknown.
 
 If it is a moderator-only endpoint it likely requires a privileged token rather than the anonymous `fp` / `vt` / `rt` set used by public mutation endpoints.
 
-## Response
+### Response
 
 Not observed.
 
-## Notes
+### Notes
 
 - Marked as an internal endpoint in the client code.
 - Server behavior cannot be determined from public client-side inspection alone.
@@ -515,7 +515,7 @@ Not observed.
 
 ---
 
-# Common Response Codes
+## Common Response Codes
 
 | Code | Description |
 |------|-------------|
@@ -531,7 +531,7 @@ Not observed.
 
 ---
 
-# Authentication Requirements
+## Authentication Requirements
 
 | Endpoint | VT | RT | Fingerprint | Turnstile |
 |----------|----|----|-------------|------------|
@@ -544,7 +544,7 @@ Not observed.
 
 ---
 
-# Notes
+## Notes
 
 - All endpoints use HTTPS.
 - JSON is used for all request and response bodies.

@@ -6,7 +6,7 @@ The API does not use user accounts or OAuth. Instead, it relies on several light
 
 ---
 
-# Overview
+## Overview
 
 | Token | Lifetime | Location | Purpose |
 |--------|----------|----------|---------|
@@ -19,15 +19,15 @@ The API does not use user accounts or OAuth. Instead, it relies on several light
 
 ---
 
-# Visitor Token (VT)
+## Visitor Token (VT)
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/vt
 ```
 
-## Response
+### Response
 
 ```json
 {
@@ -38,7 +38,7 @@ GET /api/vt
 
 ---
 
-## Purpose
+### Purpose
 
 The Visitor Token validates normal API requests.
 
@@ -48,7 +48,7 @@ The client always attempts to keep the token fresh.
 
 ---
 
-## Lifetime
+### Lifetime
 
 ```
 1800 seconds
@@ -58,7 +58,7 @@ The client always attempts to keep the token fresh.
 
 ---
 
-## Refresh
+### Refresh
 
 Automatically refreshed every
 
@@ -76,7 +76,7 @@ setInterval(vtRefresh,900000)
 
 ---
 
-## Storage
+### Storage
 
 ```
 window.__VT
@@ -84,7 +84,7 @@ window.__VT
 
 ---
 
-## Usage
+### Usage
 
 Included in
 
@@ -102,9 +102,9 @@ Example
 
 ---
 
-# Report Token (RT)
+## Report Token (RT)
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/rt
@@ -112,7 +112,7 @@ GET /api/rt
 
 ---
 
-## Response
+### Response
 
 ```json
 {
@@ -123,13 +123,13 @@ GET /api/rt
 
 ---
 
-## Purpose
+### Purpose
 
 Used only for reporting incorrect content.
 
 ---
 
-## Lifetime
+### Lifetime
 
 ```
 1800 seconds
@@ -137,7 +137,7 @@ Used only for reporting incorrect content.
 
 ---
 
-## Refresh
+### Refresh
 
 Automatically refreshed every
 
@@ -149,7 +149,7 @@ Automatically refreshed every
 
 ---
 
-## Storage
+### Storage
 
 ```
 window.__RT
@@ -157,7 +157,7 @@ window.__RT
 
 ---
 
-## Usage
+### Usage
 
 RT is **not** sent in the request body.
 
@@ -181,7 +181,7 @@ function rtH(){
 
 ---
 
-# Comment Validation Token (CVT)
+## Comment Validation Token (CVT)
 
 The Comment Validation Token is different from VT.
 
@@ -189,7 +189,7 @@ Unlike VT, it belongs to a specific station.
 
 ---
 
-## Example
+### Example
 
 ```javascript
 window._cvt={
@@ -200,7 +200,7 @@ window._cvt={
 
 ---
 
-## Fields
+### Fields
 
 | Field | Description |
 |--------|-------------|
@@ -209,7 +209,7 @@ window._cvt={
 
 ---
 
-## Purpose
+### Purpose
 
 Protects comment submission.
 
@@ -221,7 +221,7 @@ Likely prevents:
 
 ---
 
-## Storage
+### Storage
 
 ```
 window._cvt
@@ -229,7 +229,7 @@ window._cvt
 
 ---
 
-## Usage
+### Usage
 
 Only included if available.
 
@@ -243,13 +243,13 @@ Example
 
 ---
 
-# Fingerprint (FP)
+## Fingerprint (FP)
 
 The fingerprint uniquely identifies a browser without requiring login.
 
 ---
 
-## Generation
+### Generation
 
 The client first checks
 
@@ -267,7 +267,7 @@ creates a random identifier.
 
 ---
 
-## Persistent Identifier
+### Persistent Identifier
 
 Example
 
@@ -279,7 +279,7 @@ gas_cid
 
 ---
 
-## Fallback Fingerprint
+### Fallback Fingerprint
 
 If Local Storage cannot be used, the browser fingerprint is generated using
 
@@ -298,7 +298,7 @@ SHA-256
 
 ---
 
-## Storage
+### Storage
 
 ```
 localStorage["gas_cid"]
@@ -312,7 +312,7 @@ window._fp
 
 ---
 
-## Usage
+### Usage
 
 Included in
 
@@ -332,7 +332,7 @@ Example
 
 ---
 
-# Cloudflare Token (CF)
+## Cloudflare Token (CF)
 
 Cloudflare Turnstile provides bot protection.
 
@@ -344,7 +344,7 @@ window._cfToken
 
 ---
 
-## Usage
+### Usage
 
 Included only when available.
 
@@ -358,19 +358,19 @@ Example
 
 ---
 
-## Purpose
+### Purpose
 
 Verifies that the request originated from a human visitor.
 
 ---
 
-# gas_cid
+## gas_cid
 
 Persistent client identifier.
 
 ---
 
-## Storage
+### Storage
 
 ```
 localStorage
@@ -384,7 +384,7 @@ gas_cid
 
 ---
 
-## Example
+### Example
 
 ```
 83b50d16b4e0460fbfe973dfd0ce3f84
@@ -392,7 +392,7 @@ gas_cid
 
 ---
 
-## Purpose
+### Purpose
 
 Anonymous client identification.
 
@@ -400,7 +400,7 @@ Survives browser restarts.
 
 ---
 
-# Local Vote Storage
+## Local Vote Storage
 
 The client also stores voting history.
 
@@ -432,7 +432,7 @@ These are not authentication tokens but influence client-side cooldown behavior.
 
 ---
 
-# Token Lifecycle
+## Token Lifecycle
 
 ```
 Browser opens
@@ -464,7 +464,7 @@ Submit vote
 
 ---
 
-# Token Usage Matrix
+## Token Usage Matrix
 
 | Token | Comments | Reports | Suggestions |
 |--------|----------|----------|-------------|
@@ -476,7 +476,7 @@ Submit vote
 
 ---
 
-# Automatic Refresh
+## Automatic Refresh
 
 | Token | Interval |
 |--------|----------|
@@ -489,7 +489,7 @@ Submit vote
 
 ---
 
-# Expiration
+## Expiration
 
 | Token | TTL |
 |--------|-----|
@@ -502,7 +502,7 @@ Submit vote
 
 ---
 
-# Security Characteristics
+## Security Characteristics
 
 | Token | Predictable | Persistent | Client Generated |
 |--------|-------------|------------|------------------|
@@ -515,7 +515,7 @@ Submit vote
 
 ---
 
-# Example Vote Request
+## Example Vote Request
 
 ```http
 POST /api/comments
@@ -537,7 +537,7 @@ Content-Type: application/json
 
 ---
 
-# Example Report Request
+## Example Report Request
 
 ```http
 POST /api/comments/145/report
@@ -546,7 +546,7 @@ X-RT: 06b2295cbf9d79b7ed51490e
 
 ---
 
-# Notes
+## Notes
 
 No evidence of the following authentication mechanisms was found during analysis:
 

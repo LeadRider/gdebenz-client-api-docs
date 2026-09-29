@@ -6,7 +6,7 @@ The application stores most runtime information inside global JavaScript objects
 
 ---
 
-# Global State Object
+## Global State Object
 
 The primary application state is stored inside:
 
@@ -22,9 +22,9 @@ console.log(S)
 
 ---
 
-# Main Properties
+## Main Properties
 
-## Active Station
+### Active Station
 
 ```javascript
 S.active
@@ -46,7 +46,7 @@ Example:
 
 ---
 
-## Current Status
+### Current Status
 
 ```javascript
 S.curStatus
@@ -64,7 +64,7 @@ null
 
 ---
 
-## Selected Status
+### Selected Status
 
 ```javascript
 S.sel
@@ -80,7 +80,7 @@ Example:
 
 ---
 
-## Current Confidence
+### Current Confidence
 
 ```javascript
 S.curConf
@@ -96,7 +96,7 @@ Example
 
 ---
 
-## Current Fuel List
+### Current Fuel List
 
 ```javascript
 S.curFuels
@@ -110,7 +110,7 @@ Example
 
 ---
 
-## Status Cache
+### Status Cache
 
 ```javascript
 S.statuses
@@ -135,7 +135,7 @@ Example
 
 ---
 
-## Conflict Cache
+### Conflict Cache
 
 ```javascript
 S.conflicts
@@ -156,7 +156,7 @@ Example
 
 ---
 
-## Marker Collection
+### Marker Collection
 
 ```javascript
 S.markers
@@ -174,7 +174,7 @@ Structure
 
 ---
 
-## Cluster Layer
+### Cluster Layer
 
 ```javascript
 S.cluster
@@ -190,7 +190,7 @@ refreshClusters()
 
 ---
 
-## Map Object
+### Map Object
 
 ```javascript
 S.map
@@ -209,7 +209,7 @@ S.map.invalidateSize()
 
 ---
 
-## Pin Marker
+### Pin Marker
 
 ```javascript
 S.pinMark
@@ -221,7 +221,7 @@ Used while adding stations.
 
 ---
 
-## Detail Object
+### Detail Object
 
 ```javascript
 S.det
@@ -240,7 +240,7 @@ Example
 
 ---
 
-## Fuel Selection
+### Fuel Selection
 
 ```javascript
 S.fuel
@@ -260,7 +260,7 @@ Example
 
 ---
 
-## View Counter
+### View Counter
 
 ```javascript
 S.curViews
@@ -270,7 +270,7 @@ Current station views.
 
 ---
 
-# User State
+## User State
 
 Global object:
 
@@ -289,9 +289,9 @@ Example
 
 ---
 
-# Location Flags
+## Location Flags
 
-## GEO_OK
+### GEO_OK
 
 ```javascript
 GEO_OK
@@ -307,7 +307,7 @@ Boolean
 
 ---
 
-## GEO_PRECISE
+### GEO_PRECISE
 
 ```javascript
 GEO_PRECISE
@@ -317,7 +317,7 @@ High precision GPS.
 
 ---
 
-## GEO_MANUAL
+### GEO_MANUAL
 
 ```javascript
 GEO_MANUAL
@@ -327,7 +327,7 @@ Manual location selected.
 
 ---
 
-## GEO_FRESH
+### GEO_FRESH
 
 ```javascript
 GEO_FRESH
@@ -337,9 +337,9 @@ Fresh coordinates available.
 
 ---
 
-# Runtime Tokens
+## Runtime Tokens
 
-## Visitor Token
+### Visitor Token
 
 ```javascript
 window.__VT
@@ -353,7 +353,7 @@ Example
 
 ---
 
-## Report Token
+### Report Token
 
 ```javascript
 window.__RT
@@ -367,7 +367,7 @@ Example
 
 ---
 
-## Comment Token
+### Comment Token
 
 ```javascript
 window._cvt
@@ -384,7 +384,7 @@ Example
 
 ---
 
-## Cloudflare Token
+### Cloudflare Token
 
 ```javascript
 window._cfToken
@@ -394,7 +394,7 @@ Turnstile verification token.
 
 ---
 
-# Fingerprint Cache
+## Fingerprint Cache
 
 ```javascript
 _fp
@@ -406,9 +406,9 @@ Generated once per session.
 
 ---
 
-# Vote Tracking
+## Vote Tracking
 
-## Last Station
+### Last Station
 
 ```javascript
 _lastVoteOsm
@@ -418,7 +418,7 @@ Last voted station.
 
 ---
 
-## On-site Vote
+### On-site Vote
 
 ```javascript
 _lastVoteOnSite
@@ -430,7 +430,7 @@ True if vote submitted within approximately 300 meters.
 
 ---
 
-# Impact Counter
+## Impact Counter
 
 ```javascript
 _impactTotal
@@ -440,7 +440,7 @@ Used for statistics.
 
 ---
 
-# Vote Timeout
+## Vote Timeout
 
 ```javascript
 _vtT
@@ -450,7 +450,7 @@ Timer used for hiding the "Thank you" dialog.
 
 ---
 
-# Picked Station
+## Picked Station
 
 ```javascript
 window._pickedId
@@ -468,7 +468,7 @@ Selection timestamp.
 
 ---
 
-# Fuel Reminder
+## Fuel Reminder
 
 ```javascript
 window._fuelNudged
@@ -478,7 +478,7 @@ Whether the user has already been reminded to select fuel grades.
 
 ---
 
-# Demo Mode
+## Demo Mode
 
 ```javascript
 DEMO
@@ -490,7 +490,7 @@ If enabled, votes are simulated locally.
 
 ---
 
-# Station Status Constants
+## Station Status Constants
 
 ```javascript
 ST
@@ -530,7 +530,7 @@ ST = {
 
 ---
 
-# Fuel Grades
+## Fuel Grades
 
 ```javascript
 FUEL_GRADES
@@ -551,7 +551,7 @@ Example
 
 ---
 
-# Local Storage
+## Local Storage
 
 The client persists several values locally.
 
@@ -565,7 +565,7 @@ The client persists several values locally.
 
 ---
 
-# Runtime Lifecycle
+## Runtime Lifecycle
 
 Typical application state flow:
 

@@ -13,7 +13,7 @@ This document describes **observed client behavior only**.
 
 ---
 
-# Overview
+## Overview
 
 The application maintains its user interface using **HTTP polling**.
 
@@ -27,7 +27,7 @@ Instead, the frontend periodically issues HTTP requests to synchronize applicati
 
 ---
 
-# Polling Targets
+## Polling Targets
 
 The frontend continuously requests data from several endpoints.
 
@@ -44,7 +44,7 @@ The frontend continuously requests data from several endpoints.
 
 ---
 
-# Primary Polling Endpoint
+## Primary Polling Endpoint
 
 The most frequently requested endpoint is
 
@@ -68,7 +68,7 @@ Observed behavior:
 
 ---
 
-# Viewport Updates
+## Viewport Updates
 
 Visible stations are loaded separately.
 
@@ -106,7 +106,7 @@ Markers updated
 
 ---
 
-# Nearby Refresh Cycle
+## Nearby Refresh Cycle
 
 Observed sequence
 
@@ -131,7 +131,7 @@ GET /api/nearby
 
 ---
 
-# Request Duplication
+## Request Duplication
 
 During observation the frontend may issue multiple identical requests.
 
@@ -155,7 +155,7 @@ No client-side request deduplication was observed.
 
 ---
 
-# Parallel Requests
+## Parallel Requests
 
 Multiple requests may exist simultaneously.
 
@@ -172,7 +172,7 @@ These requests execute independently.
 
 ---
 
-# Cache Busting
+## Cache Busting
 
 Some polling requests include a timestamp parameter.
 
@@ -189,7 +189,7 @@ Purpose
 
 ---
 
-# Runtime Token Polling
+## Runtime Token Polling
 
 The frontend periodically refreshes runtime tokens.
 
@@ -217,7 +217,7 @@ RT
 
 ---
 
-# Comment Refresh
+## Comment Refresh
 
 When a station is selected the frontend requests:
 
@@ -235,7 +235,7 @@ This refresh occurs independently of nearby polling.
 
 ---
 
-# View Counter Refresh
+## View Counter Refresh
 
 Station statistics are requested through
 
@@ -253,7 +253,7 @@ Multiple station identifiers may be requested together.
 
 ---
 
-# Polling Triggers
+## Polling Triggers
 
 Observed triggers include
 
@@ -267,7 +267,7 @@ Observed triggers include
 
 ---
 
-# Retry Behavior
+## Retry Behavior
 
 Some endpoints appear to be retried automatically.
 
@@ -288,11 +288,11 @@ The retry implementation is performed by the frontend.
 
 ---
 
-# Response Timing
+## Response Timing
 
 Observed characteristics
 
-## /api/nearby
+### /api/nearby
 
 Typical
 
@@ -308,7 +308,7 @@ Occasionally
 
 ---
 
-## /api/stations
+### /api/stations
 
 Typical
 
@@ -320,7 +320,7 @@ Large viewport requests may take longer.
 
 ---
 
-## /api/vt
+### /api/vt
 
 Observed
 
@@ -342,7 +342,7 @@ Occasional
 
 ---
 
-## /api/rt
+### /api/rt
 
 Observed
 
@@ -354,7 +354,7 @@ Generally faster than VT.
 
 ---
 
-# Request Pipeline
+## Request Pipeline
 
 Typical polling sequence
 
@@ -374,7 +374,7 @@ Viewport updated
 
 ---
 
-# Polling Characteristics
+## Polling Characteristics
 
 Observed properties
 
@@ -389,7 +389,7 @@ Observed properties
 
 ---
 
-# Observed Limitations
+## Observed Limitations
 
 The frontend currently shows the following behavior:
 
@@ -403,7 +403,7 @@ These behaviors were observed during runtime and should not necessarily be inter
 
 ---
 
-# Summary
+## Summary
 
 The GdeBenz frontend uses a **polling-based synchronization model**.
 

@@ -10,7 +10,7 @@ This document describes the methodology, findings, and limitations of the revers
 
 ---
 
-# Objectives
+## Objectives
 
 The reverse engineering effort had several goals:
 
@@ -24,7 +24,7 @@ The reverse engineering effort had several goals:
 
 ---
 
-# Scope
+## Scope
 
 The analysis covered only publicly accessible client-side resources.
 
@@ -51,7 +51,7 @@ Not included:
 
 ---
 
-# Environment
+## Environment
 
 The analysis was performed using standard browser developer tools.
 
@@ -67,7 +67,7 @@ No binary analysis tools were required.
 
 ---
 
-# Public Assets
+## Public Assets
 
 Main application
 
@@ -101,11 +101,11 @@ Yandex Ads
 
 ---
 
-# Methodology
+## Methodology
 
 The reverse engineering process consisted of several stages.
 
-## Stage 1
+### Stage 1
 
 Network inspection.
 
@@ -117,7 +117,7 @@ Goals
 
 ---
 
-## Stage 2
+### Stage 2
 
 JavaScript analysis.
 
@@ -130,7 +130,7 @@ Goals
 
 ---
 
-## Stage 3
+### Stage 3
 
 Runtime inspection.
 
@@ -154,7 +154,7 @@ window.__RT
 
 ---
 
-## Stage 4
+### Stage 4
 
 Function inspection.
 
@@ -174,7 +174,7 @@ renderStatusBlock.toString()
 
 ---
 
-## Stage 5
+### Stage 5
 
 Runtime interception.
 
@@ -187,7 +187,7 @@ Observed
 
 ---
 
-## Stage 6
+### Stage 6
 
 Documentation.
 
@@ -195,7 +195,7 @@ Recovered information was organized into Markdown documentation.
 
 ---
 
-# Client Architecture
+## Client Architecture
 
 The application is implemented as a single-page application.
 
@@ -219,7 +219,7 @@ Server
 
 ---
 
-# Runtime Objects
+## Runtime Objects
 
 Observed global objects include:
 
@@ -257,7 +257,7 @@ window._cvt
 
 ---
 
-# Runtime State
+## Runtime State
 
 The primary application state is stored inside
 
@@ -289,7 +289,7 @@ S.markers
 
 ---
 
-# Recovered Endpoints
+## Recovered Endpoints
 
 Observed endpoints include
 
@@ -395,7 +395,7 @@ Observed endpoints include
 
 ---
 
-# Authentication Discovery
+## Authentication Discovery
 
 Observed mechanisms
 
@@ -409,7 +409,7 @@ No authentication credentials were exposed.
 
 ---
 
-# Fingerprint Analysis
+## Fingerprint Analysis
 
 The browser fingerprint is generated using
 
@@ -428,7 +428,7 @@ SHA-256
 
 ---
 
-# Token Analysis
+## Token Analysis
 
 Recovered runtime variables
 
@@ -454,7 +454,7 @@ Automatic refresh
 
 ---
 
-# Local Storage
+## Local Storage
 
 Recovered keys
 
@@ -480,7 +480,7 @@ geo_primed
 
 ---
 
-# UI Reconstruction
+## UI Reconstruction
 
 Recovered UI components
 
@@ -495,7 +495,7 @@ Recovered UI components
 
 ---
 
-# Recovered Functions
+## Recovered Functions
 
 Major functions identified
 
@@ -543,7 +543,7 @@ More than one hundred functions were identified throughout the client bundle.
 
 ---
 
-# Request Reconstruction
+## Request Reconstruction
 
 POST requests were reconstructed using
 
@@ -566,7 +566,7 @@ vlon
 
 ---
 
-# Response Reconstruction
+## Response Reconstruction
 
 Observed JSON responses were documented for
 
@@ -580,7 +580,7 @@ Observed JSON responses were documented for
 
 ---
 
-# Security Analysis
+## Security Analysis
 
 Observed protections
 
@@ -596,7 +596,7 @@ Observed protections
 
 ---
 
-# Limitations
+## Limitations
 
 The following components cannot be reconstructed from the client alone:
 
@@ -611,7 +611,7 @@ The following components cannot be reconstructed from the client alone:
 
 ---
 
-# Confidence Levels
+## Confidence Levels
 
 | Component | Confidence |
 |------------|------------|
@@ -627,7 +627,7 @@ The following components cannot be reconstructed from the client alone:
 
 ---
 
-# Files Produced
+## Files Produced
 
 The reverse engineering effort resulted in documentation for:
 
@@ -650,7 +650,7 @@ The reverse engineering effort resulted in documentation for:
 
 ---
 
-# Ethical Considerations
+## Ethical Considerations
 
 This project was conducted using only publicly available resources distributed to every browser visiting the production website.
 
@@ -660,7 +660,7 @@ The goal of this repository is documentation, interoperability research, and edu
 
 ---
 
-# Summary
+## Summary
 
 The GdeBenz web client is a modern single-page application that communicates with a REST-style backend through JSON APIs. The client includes browser fingerprinting, rotating visitor tokens, geolocation support, Cloudflare Turnstile integration, and a structured runtime state management system.
 

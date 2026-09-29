@@ -6,7 +6,7 @@ This document describes the currently known response formats observed while inte
 
 ---
 
-# Response Format
+## Response Format
 
 Most endpoints return JSON.
 
@@ -30,7 +30,7 @@ Some endpoints return plain arrays.
 
 ---
 
-# HTTP Status Codes
+## HTTP Status Codes
 
 | Code | Meaning |
 |------|---------|
@@ -45,7 +45,7 @@ Some endpoints return plain arrays.
 
 ---
 
-# GET /api/vt
+## GET /api/vt
 
 Status
 
@@ -71,7 +71,7 @@ Fields
 
 ---
 
-# GET /api/rt
+## GET /api/rt
 
 Status
 
@@ -97,7 +97,7 @@ Fields
 
 ---
 
-# GET /api/nearby
+## GET /api/nearby
 
 Status
 
@@ -141,7 +141,7 @@ Observed fields
 
 ---
 
-# GET /api/stations
+## GET /api/stations
 
 Status
 
@@ -163,7 +163,7 @@ Returns
 
 ---
 
-# GET /api/search
+## GET /api/search
 
 Status
 
@@ -184,7 +184,7 @@ Returns
 
 ---
 
-# GET /api/cities
+## GET /api/cities
 
 Status
 
@@ -205,7 +205,7 @@ Returns
 
 ---
 
-# GET /api/city/live
+## GET /api/city/live
 
 Status
 
@@ -225,7 +225,7 @@ Observed fields
 
 ---
 
-# GET /api/views
+## GET /api/views
 
 Status
 
@@ -243,7 +243,7 @@ Observed response
 
 ---
 
-# GET /api/thanks
+## GET /api/thanks
 
 Status
 
@@ -261,7 +261,7 @@ Observed response
 
 ---
 
-# GET /api/thanks/mine
+## GET /api/thanks/mine
 
 Status
 
@@ -279,7 +279,7 @@ Observed response
 
 ---
 
-# GET /api/trust
+## GET /api/trust
 
 Status
 
@@ -299,7 +299,7 @@ Exact schema unknown.
 
 ---
 
-# GET /api/cfg
+## GET /api/cfg
 
 Status
 
@@ -319,9 +319,9 @@ Configuration varies over time.
 
 ---
 
-# POST /api/comments
+## POST /api/comments
 
-## Success
+### Success
 
 Status
 
@@ -339,7 +339,7 @@ Observed response
 
 ---
 
-## Duplicate vote
+### Duplicate vote
 
 Status
 
@@ -357,7 +357,7 @@ Observed response
 
 ---
 
-## Forbidden
+### Forbidden
 
 Status
 
@@ -373,7 +373,7 @@ Available only from Russia.
 
 ---
 
-## Too Many Requests
+### Too Many Requests
 
 Status
 
@@ -390,9 +390,9 @@ Try again later.
 
 ---
 
-# POST /api/comments/{id}/report
+## POST /api/comments/{id}/report
 
-## Success
+### Success
 
 ```
 200 OK
@@ -406,7 +406,7 @@ Thank you, we'll check it.
 
 ---
 
-# POST /api/station-not-here
+## POST /api/station-not-here
 
 Success
 
@@ -423,11 +423,11 @@ Sent to moderator.
 
 ---
 
-# POST /api/station-suggestions/check
+## POST /api/station-suggestions/check
 
 Possible responses
 
-## Duplicate
+### Duplicate
 
 ```json
 {
@@ -438,7 +438,7 @@ Possible responses
 
 ---
 
-## Pending
+### Pending
 
 ```json
 {
@@ -449,7 +449,7 @@ Possible responses
 
 ---
 
-## Allowed
+### Allowed
 
 ```json
 {
@@ -460,9 +460,9 @@ Possible responses
 
 ---
 
-# POST /api/station-suggestions
+## POST /api/station-suggestions
 
-## Success
+### Success
 
 ```
 200 OK
@@ -476,7 +476,7 @@ Suggestion submitted.
 
 ---
 
-## Duplicate
+### Duplicate
 
 ```
 409 Conflict
@@ -493,7 +493,7 @@ Observed
 
 ---
 
-## Forbidden
+### Forbidden
 
 ```
 403 Forbidden
@@ -501,7 +501,7 @@ Observed
 
 ---
 
-## Rate Limited
+### Rate Limited
 
 ```
 429 Too Many Requests
@@ -509,7 +509,7 @@ Observed
 
 ---
 
-## Disabled
+### Disabled
 
 ```
 503 Service Unavailable
@@ -523,7 +523,7 @@ Suggestions are temporarily disabled.
 
 ---
 
-# GET /api/share
+## GET /api/share
 
 Observed response
 
@@ -535,7 +535,7 @@ Exact schema unknown.
 
 ---
 
-# GET /api/share-snapshot
+## GET /api/share-snapshot
 
 Observed response
 
@@ -543,7 +543,7 @@ Binary image or generated snapshot.
 
 ---
 
-# GET /api/pwa
+## GET /api/pwa
 
 Observed response
 
@@ -551,7 +551,7 @@ PWA configuration object.
 
 ---
 
-# GET /api/geoip
+## GET /api/geoip
 
 Observed response
 
@@ -564,7 +564,7 @@ Observed response
 
 ---
 
-# GET /api/reverse-city
+## GET /api/reverse-city
 
 Observed response
 
@@ -576,7 +576,7 @@ Observed response
 
 ---
 
-# GET /api/rum
+## GET /api/rum
 
 Response
 
@@ -594,7 +594,7 @@ Used only for analytics.
 
 ---
 
-# GET /api/px
+## GET /api/px
 
 Response
 
@@ -606,7 +606,7 @@ Analytics endpoint.
 
 ---
 
-# Common Error Response
+## Common Error Response
 
 Observed format
 
@@ -626,7 +626,7 @@ Examples
 
 ---
 
-# Known Detail Values
+## Known Detail Values
 
 | Value | Meaning |
 |---------|----------|
@@ -636,7 +636,7 @@ Examples
 
 ---
 
-# Empty Response
+## Empty Response
 
 Several endpoints may legitimately return
 
@@ -654,7 +654,7 @@ depending on available data.
 
 ---
 
-# Extended Station Fields
+## Extended Station Fields
 
 Station payloads returned by `/api/nearby`, `/api/stations`, and `/api/search` carry additional fields beyond the minimal station object.
 
@@ -679,7 +679,7 @@ Notes
 
 ---
 
-# Notes
+## Notes
 
 This document reflects only the response formats observed through public client-side traffic inspection.
 

@@ -6,7 +6,7 @@ This document describes all currently known HTTP requests performed by the publi
 
 ---
 
-# Base URL
+## Base URL
 
 ```
 https://gdebenz.ru
@@ -20,7 +20,7 @@ https://gdebenz.ru/api/
 
 ---
 
-# Request Headers
+## Request Headers
 
 Most GET requests require no custom headers.
 
@@ -44,7 +44,7 @@ X-RT: <request-token>
 
 ---
 
-# Content Types
+## Content Types
 
 GET
 
@@ -60,11 +60,11 @@ Content-Type: application/json
 
 ---
 
-# GET Requests
+## GET Requests
 
 ---
 
-## Configuration
+### Configuration
 
 ```http
 GET /api/cfg
@@ -76,7 +76,7 @@ Returns frontend configuration.
 
 ---
 
-## Vote Token
+### Vote Token
 
 ```http
 GET /api/vt
@@ -93,7 +93,7 @@ Response
 
 ---
 
-## Request Token
+### Request Token
 
 ```http
 GET /api/rt
@@ -110,7 +110,7 @@ Response
 
 ---
 
-## Nearby Stations
+### Nearby Stations
 
 ```http
 GET /api/nearby
@@ -132,7 +132,7 @@ GET /api/nearby?lat=55.75&lon=37.70&radius_km=20
 
 ---
 
-## Stations
+### Stations
 
 ```http
 GET /api/stations
@@ -146,7 +146,7 @@ GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
 
 ---
 
-## Search
+### Search
 
 ```http
 GET /api/search
@@ -160,7 +160,7 @@ GET /api/search?q=Лукойл
 
 ---
 
-## Cities
+### Cities
 
 ```http
 GET /api/cities
@@ -168,7 +168,7 @@ GET /api/cities
 
 ---
 
-## Live City
+### Live City
 
 ```http
 GET /api/city/live
@@ -182,7 +182,7 @@ GET /api/city/live?lat=55.75&lon=37.61
 
 ---
 
-## Reverse City
+### Reverse City
 
 ```http
 GET /api/reverse-city
@@ -196,7 +196,7 @@ GET /api/reverse-city?lat=55.75&lon=37.61
 
 ---
 
-## GeoIP
+### GeoIP
 
 ```http
 GET /api/geoip
@@ -204,7 +204,7 @@ GET /api/geoip
 
 ---
 
-## Views
+### Views
 
 ```http
 GET /api/views
@@ -218,7 +218,7 @@ GET /api/views?ids=268902927,123456789
 
 ---
 
-## Thanks
+### Thanks
 
 ```http
 GET /api/thanks
@@ -232,7 +232,7 @@ GET /api/thanks?osm_id=268902927
 
 ---
 
-## My Thanks
+### My Thanks
 
 ```http
 GET /api/thanks/mine
@@ -246,7 +246,7 @@ GET /api/thanks/mine?fp=<fingerprint>
 
 ---
 
-## Share
+### Share
 
 ```http
 GET /api/share
@@ -254,7 +254,7 @@ GET /api/share
 
 ---
 
-## Share Snapshot
+### Share Snapshot
 
 ```http
 GET /api/share-snapshot
@@ -262,7 +262,7 @@ GET /api/share-snapshot
 
 ---
 
-## Trust
+### Trust
 
 ```http
 GET /api/trust
@@ -270,7 +270,7 @@ GET /api/trust
 
 ---
 
-## PWA
+### PWA
 
 ```http
 GET /api/pwa
@@ -278,7 +278,7 @@ GET /api/pwa
 
 ---
 
-## Analytics
+### Analytics
 
 ```http
 GET /api/rum
@@ -292,7 +292,7 @@ GET /api/rum?fcp=1240
 
 ---
 
-## PX
+### PX
 
 ```http
 GET /api/px
@@ -300,7 +300,7 @@ GET /api/px
 
 ---
 
-## My Suggestions
+### My Suggestions
 
 ```http
 GET /api/station-suggestions/mine
@@ -308,11 +308,11 @@ GET /api/station-suggestions/mine
 
 ---
 
-# POST Requests
+## POST Requests
 
 ---
 
-## Submit Vote
+### Submit Vote
 
 ```http
 POST /api/comments
@@ -345,7 +345,7 @@ Example
 
 ---
 
-## Report Comment
+### Report Comment
 
 ```http
 POST /api/comments/{osm_id}/report
@@ -355,7 +355,7 @@ No request body.
 
 ---
 
-## Station Not Here
+### Station Not Here
 
 ```http
 POST /api/station-not-here
@@ -372,7 +372,7 @@ Example
 
 ---
 
-## Station Suggestion
+### Station Suggestion
 
 ```http
 POST /api/station-suggestions
@@ -393,7 +393,7 @@ Example
 
 ---
 
-## Suggestion Check
+### Suggestion Check
 
 ```http
 POST /api/station-suggestions/check
@@ -403,7 +403,7 @@ Uses the same payload as the suggestion endpoint.
 
 ---
 
-## Suggestion Resolve
+### Suggestion Resolve
 
 ```http
 POST /api/station-suggestions/resolve
@@ -417,15 +417,15 @@ See [Endpoints](endpoints.md) for details.
 
 ---
 
-# HTTP Status Codes
+## HTTP Status Codes
 
-## 200
+### 200
 
 Successful request.
 
 ---
 
-## 400
+### 400
 
 Bad request.
 
@@ -433,7 +433,7 @@ Usually invalid JSON or parameters.
 
 ---
 
-## 403
+### 403
 
 Forbidden.
 
@@ -445,7 +445,7 @@ Available only from Russia.
 
 ---
 
-## 409
+### 409
 
 Conflict.
 
@@ -456,7 +456,7 @@ Observed reasons
 
 ---
 
-## 429
+### 429
 
 Too many requests.
 
@@ -469,7 +469,7 @@ Try again later.
 
 ---
 
-## 503
+### 503
 
 Service temporarily disabled.
 
@@ -477,9 +477,9 @@ Observed on suggestion submission.
 
 ---
 
-# Request Parameters
+## Request Parameters
 
-## Geographic
+### Geographic
 
 | Parameter | Description |
 |------------|-------------|
@@ -493,7 +493,7 @@ Observed on suggestion submission.
 
 ---
 
-## Voting
+### Voting
 
 | Parameter | Description |
 |------------|-------------|
@@ -509,7 +509,7 @@ Observed on suggestion submission.
 
 ---
 
-## Search
+### Search
 
 | Parameter | Description |
 |------------|-------------|
@@ -517,7 +517,7 @@ Observed on suggestion submission.
 
 ---
 
-## Share
+### Share
 
 Known parameter
 
@@ -527,7 +527,7 @@ net
 
 ---
 
-# Request Flow
+## Request Flow
 
 ```
 Client
@@ -559,7 +559,7 @@ Client
 
 ---
 
-# Observed Request Frequency
+## Observed Request Frequency
 
 | Endpoint | Frequency |
 |------------|----------|
@@ -572,7 +572,7 @@ Client
 
 ---
 
-# Notes
+## Notes
 
 This document reflects the behavior of the current public frontend.
 

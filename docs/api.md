@@ -6,7 +6,7 @@
 
 ---
 
-# Base URL
+## Base URL
 
 ```
 https://gdebenz.ru
@@ -20,13 +20,13 @@ https://gdebenz.ru/api/
 
 ---
 
-# Authentication
+## Authentication
 
 The public API does **not** require authentication for most GET requests.
 
 Some POST requests require temporary validation tokens.
 
-## VT Token
+### VT Token
 
 ```
 GET /api/vt
@@ -50,7 +50,7 @@ Fields:
 
 ---
 
-## RT Token
+### RT Token
 
 ```
 GET /api/rt
@@ -73,7 +73,7 @@ X-RT: <token>
 
 ---
 
-# Device Fingerprint
+## Device Fingerprint
 
 The frontend generates a visitor fingerprint.
 
@@ -98,11 +98,11 @@ Stored inside LocalStorage.
 
 ---
 
-# API Endpoints
+## API Endpoints
 
 ---
 
-## Configuration
+### Configuration
 
 ```
 GET /api/cfg
@@ -112,7 +112,7 @@ Returns frontend configuration.
 
 ---
 
-## Cities
+### Cities
 
 ```
 GET /api/cities
@@ -122,7 +122,7 @@ Returns supported cities.
 
 ---
 
-## Live City Information
+### Live City Information
 
 ```
 GET /api/city/live
@@ -138,7 +138,7 @@ Returns statistics used on city pages.
 
 ---
 
-## Nearby Stations
+### Nearby Stations
 
 ```
 GET /api/nearby
@@ -162,7 +162,7 @@ Returns nearby stations.
 
 ---
 
-## Search
+### Search
 
 ```
 GET /api/search
@@ -176,7 +176,7 @@ GET /api/search?q=Лукойл
 
 ---
 
-## Reverse City
+### Reverse City
 
 ```
 GET /api/reverse-city
@@ -190,7 +190,7 @@ GET /api/reverse-city?lat=55.75&lon=37.61
 
 ---
 
-## GeoIP
+### GeoIP
 
 ```
 GET /api/geoip
@@ -200,7 +200,7 @@ Returns approximate user location.
 
 ---
 
-## Stations
+### Stations
 
 ```
 GET /api/stations
@@ -214,9 +214,9 @@ GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
 
 ---
 
-# Comments
+## Comments
 
-## Create Comment
+### Create Comment
 
 ```
 POST /api/comments
@@ -252,7 +252,7 @@ no
 
 ---
 
-## Report Comment
+### Report Comment
 
 ```
 POST /api/comments/{osm_id}/report
@@ -262,7 +262,7 @@ Reports incorrect information.
 
 ---
 
-# Station Not Here
+## Station Not Here
 
 ```
 POST /api/station-not-here
@@ -279,9 +279,9 @@ Body
 
 ---
 
-# Station Suggestions
+## Station Suggestions
 
-## Create
+### Create
 
 ```
 POST /api/station-suggestions
@@ -302,7 +302,7 @@ Body
 
 ---
 
-## Check
+### Check
 
 ```
 POST /api/station-suggestions/check
@@ -312,7 +312,7 @@ Checks duplicates before submission.
 
 ---
 
-## Mine
+### Mine
 
 ```
 GET /api/station-suggestions/mine
@@ -320,7 +320,7 @@ GET /api/station-suggestions/mine
 
 ---
 
-## Resolve
+### Resolve
 
 ```
 POST /api/station-suggestions/resolve
@@ -328,7 +328,7 @@ POST /api/station-suggestions/resolve
 
 ---
 
-# Thanks
+## Thanks
 
 ```
 GET /api/thanks
@@ -342,7 +342,7 @@ GET /api/thanks?osm_id=123
 
 ---
 
-## My Thanks
+### My Thanks
 
 ```
 GET /api/thanks/mine
@@ -356,7 +356,7 @@ GET /api/thanks/mine?fp=<fingerprint>
 
 ---
 
-# Views
+## Views
 
 ```
 GET /api/views
@@ -370,7 +370,7 @@ GET /api/views?ids=123,456
 
 ---
 
-# Trust
+## Trust
 
 ```
 GET /api/trust
@@ -380,7 +380,7 @@ Returns trust-related information used by the frontend.
 
 ---
 
-# Share
+## Share
 
 ```
 GET /api/share
@@ -388,7 +388,7 @@ GET /api/share
 
 ---
 
-## Share Snapshot
+### Share Snapshot
 
 ```
 GET /api/share-snapshot
@@ -398,7 +398,7 @@ Used for social sharing.
 
 ---
 
-# PWA
+## PWA
 
 ```
 GET /api/pwa
@@ -408,9 +408,9 @@ Returns Progressive Web App configuration.
 
 ---
 
-# Analytics
+## Analytics
 
-## RUM
+### RUM
 
 ```
 GET /api/rum
@@ -426,7 +426,7 @@ Real User Monitoring.
 
 ---
 
-## PX
+### PX
 
 ```
 GET /api/px
@@ -436,7 +436,7 @@ Internal analytics endpoint.
 
 ---
 
-# Rate Limits
+## Rate Limits
 
 Observed HTTP responses
 
@@ -451,7 +451,7 @@ Observed HTTP responses
 
 ---
 
-# Vote Status Values
+## Vote Status Values
 
 | Value | Description |
 |--------|-------------|
@@ -462,7 +462,7 @@ Observed HTTP responses
 
 ---
 
-# Frontend Tokens
+## Frontend Tokens
 
 | Token | Purpose |
 |--------|----------|
@@ -474,7 +474,7 @@ Observed HTTP responses
 
 ---
 
-# Local Storage Keys
+## Local Storage Keys
 
 Observed keys
 
@@ -488,7 +488,7 @@ geo_primed
 
 ---
 
-# JavaScript Functions
+## JavaScript Functions
 
 Observed client functions
 
@@ -509,7 +509,7 @@ sgSubmit()
 
 ---
 
-# Security
+## Security
 
 Observed protections
 
@@ -524,7 +524,7 @@ Observed protections
 
 ---
 
-# Disclaimer
+## Disclaimer
 
 This repository is **not affiliated with gdebenz.ru**.
 

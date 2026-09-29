@@ -4,7 +4,7 @@ This document provides a compact reference of every HTTP endpoint identified dur
 
 ---
 
-# Base URL
+## Base URL
 
 ```
 https://gdebenz.ru
@@ -12,7 +12,7 @@ https://gdebenz.ru
 
 ---
 
-# Complete Endpoint Table
+## Complete Endpoint Table
 
 | Method | Endpoint | Authentication | Description | Status |
 |----------|----------|---------------|-------------|--------|
@@ -44,7 +44,7 @@ https://gdebenz.ru
 
 ---
 
-# Authentication Matrix
+## Authentication Matrix
 
 | Endpoint | VT | RT | Fingerprint | Turnstile | GPS |
 |----------|:--:|:--:|:-----------:|:---------:|:---:|
@@ -76,7 +76,7 @@ https://gdebenz.ru
 
 ---
 
-# HTTP Methods
+## HTTP Methods
 
 | Method | Count |
 |---------|------:|
@@ -85,7 +85,7 @@ https://gdebenz.ru
 
 ---
 
-# JSON Endpoints
+## JSON Endpoints
 
 All discovered endpoints communicate using JSON.
 
@@ -95,7 +95,7 @@ All discovered endpoints communicate using JSON.
 
 ---
 
-# Public Endpoints
+## Public Endpoints
 
 Accessible without authentication:
 
@@ -120,7 +120,7 @@ Accessible without authentication:
 
 ---
 
-# Protected Endpoints
+## Protected Endpoints
 
 Require one or more client-generated security mechanisms:
 
@@ -135,7 +135,7 @@ Require one or more client-generated security mechanisms:
 
 ---
 
-# Known Response Codes
+## Known Response Codes
 
 | Code | Meaning |
 |------|---------|
@@ -150,14 +150,14 @@ Require one or more client-generated security mechanisms:
 
 ---
 
-# Endpoint Categories
+## Endpoint Categories
 
-## Authentication
+### Authentication
 
 - `/api/vt`
 - `/api/rt`
 
-## Stations
+### Stations
 
 - `/api/stations`
 - `/api/nearby`
@@ -165,36 +165,36 @@ Require one or more client-generated security mechanisms:
 - `/api/views`
 - `/api/trust`
 
-## Voting
+### Voting
 
 - `/api/comments`
 - `/api/thanks`
 - `/api/thanks/mine`
 
-## Suggestions
+### Suggestions
 
 - `/api/station-suggestions`
 - `/api/station-suggestions/check`
 - `/api/station-suggestions/mine`
 - `/api/station-suggestions/resolve`
 
-## Reporting
+### Reporting
 
 - `/api/station-not-here`
 
-## Location
+### Location
 
 - `/api/cities`
 - `/api/city/live`
 - `/api/reverse-city`
 - `/api/geoip`
 
-## Sharing
+### Sharing
 
 - `/api/share`
 - `/api/share-snapshot`
 
-## Service
+### Service
 
 - `/api/cfg`
 - `/api/pwa`
@@ -203,7 +203,7 @@ Require one or more client-generated security mechanisms:
 
 ---
 
-# Statistics
+## Statistics
 
 | Metric | Value |
 |--------|------:|
@@ -219,7 +219,7 @@ Require one or more client-generated security mechanisms:
 
 ---
 
-# Notes
+## Notes
 
 - All endpoints were identified through analysis of the public web client (`app.127f4dd831f0.js`) and browser network traffic.
 - The table documents observed client behavior only.

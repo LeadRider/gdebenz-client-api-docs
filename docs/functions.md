@@ -4,7 +4,7 @@ This document describes the core runtime functions discovered in the public GdeB
 
 ---
 
-# Table of Contents
+## Table of Contents
 
 - vtRefresh()
 - rtRefresh()
@@ -19,9 +19,9 @@ This document describes the core runtime functions discovered in the public GdeB
 
 ---
 
-# vtRefresh()
+## vtRefresh()
 
-## Purpose
+### Purpose
 
 Downloads a fresh Visitor Token (VT) from the backend.
 
@@ -29,7 +29,7 @@ The Visitor Token is required when submitting votes.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 async function vtRefresh()
@@ -37,7 +37,7 @@ async function vtRefresh()
 
 ---
 
-## HTTP Request
+### HTTP Request
 
 ```
 GET /api/vt
@@ -45,7 +45,7 @@ GET /api/vt
 
 ---
 
-## Response
+### Response
 
 ```json
 {
@@ -56,7 +56,7 @@ GET /api/vt
 
 ---
 
-## Updates
+### Updates
 
 ```javascript
 window.__VT
@@ -64,7 +64,7 @@ window.__VT
 
 ---
 
-## Source
+### Source
 
 ```javascript
 async function vtRefresh(){
@@ -80,7 +80,7 @@ async function vtRefresh(){
 
 ---
 
-## Called From
+### Called From
 
 Page initialization
 
@@ -90,7 +90,7 @@ Visibility change
 
 ---
 
-## Refresh Interval
+### Refresh Interval
 
 ```javascript
 900000
@@ -100,15 +100,15 @@ Visibility change
 
 ---
 
-# rtRefresh()
+## rtRefresh()
 
-## Purpose
+### Purpose
 
 Downloads the current Report Token.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 async function rtRefresh()
@@ -116,7 +116,7 @@ async function rtRefresh()
 
 ---
 
-## HTTP Request
+### HTTP Request
 
 ```
 GET /api/rt
@@ -124,7 +124,7 @@ GET /api/rt
 
 ---
 
-## Updates
+### Updates
 
 ```javascript
 window.__RT
@@ -132,7 +132,7 @@ window.__RT
 
 ---
 
-## Source
+### Source
 
 ```javascript
 async function rtRefresh(){
@@ -143,7 +143,7 @@ async function rtRefresh(){
 
 ---
 
-## Used By
+### Used By
 
 Station reporting
 
@@ -151,15 +151,15 @@ Abuse protection
 
 ---
 
-# rtH()
+## rtH()
 
-## Purpose
+### Purpose
 
 Builds the HTTP header containing the Report Token.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 function rtH()
@@ -167,7 +167,7 @@ function rtH()
 
 ---
 
-## Returns
+### Returns
 
 ```javascript
 {
@@ -177,7 +177,7 @@ function rtH()
 
 ---
 
-## Example
+### Example
 
 ```javascript
 fetch(url,{
@@ -187,15 +187,15 @@ fetch(url,{
 
 ---
 
-# getFingerprint()
+## getFingerprint()
 
-## Purpose
+### Purpose
 
 Generates a persistent browser fingerprint.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 async function getFingerprint()
@@ -203,7 +203,7 @@ async function getFingerprint()
 
 ---
 
-## Returns
+### Returns
 
 ```
 Promise<String>
@@ -211,7 +211,7 @@ Promise<String>
 
 ---
 
-## Example Result
+### Example Result
 
 ```
 18ef73bd09d2fd1aabcc1029384756ab
@@ -219,7 +219,7 @@ Promise<String>
 
 ---
 
-## Storage
+### Storage
 
 Cached in
 
@@ -235,7 +235,7 @@ gas_cid
 
 ---
 
-## Generation Steps
+### Generation Steps
 
 1.
 
@@ -271,7 +271,7 @@ Return first 32 characters.
 
 ---
 
-## Browser Properties Used
+### Browser Properties Used
 
 Platform
 
@@ -287,7 +287,7 @@ Timezone
 
 ---
 
-## Hash Algorithm
+### Hash Algorithm
 
 ```
 SHA-256
@@ -295,7 +295,7 @@ SHA-256
 
 ---
 
-## Canvas Rendering
+### Canvas Rendering
 
 The client renders
 
@@ -307,7 +307,7 @@ onto an invisible canvas before hashing.
 
 ---
 
-## Uses
+### Uses
 
 Vote submission
 
@@ -319,15 +319,15 @@ Visitor identification
 
 ---
 
-# markVoted()
+## markVoted()
 
-## Purpose
+### Purpose
 
 Stores a successful vote locally.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 markVoted(osm_id,status)
@@ -335,7 +335,7 @@ markVoted(osm_id,status)
 
 ---
 
-## Parameters
+### Parameters
 
 | Parameter | Type |
 |------------|------|
@@ -344,7 +344,7 @@ markVoted(osm_id,status)
 
 ---
 
-## Writes
+### Writes
 
 ```
 gas_votes
@@ -358,7 +358,7 @@ gas_votes_t
 
 ---
 
-## Example
+### Example
 
 ```javascript
 markVoted(
@@ -369,15 +369,15 @@ markVoted(
 
 ---
 
-# clearVote()
+## clearVote()
 
-## Purpose
+### Purpose
 
 Removes a locally stored vote.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 clearVote(osm_id)
@@ -385,7 +385,7 @@ clearVote(osm_id)
 
 ---
 
-## Deletes
+### Deletes
 
 Vote
 
@@ -393,7 +393,7 @@ Timestamp
 
 ---
 
-## Storage
+### Storage
 
 ```
 gas_votes
@@ -405,15 +405,15 @@ gas_votes_t
 
 ---
 
-# getVotes()
+## getVotes()
 
-## Purpose
+### Purpose
 
 Loads locally cached votes.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 getVotes()
@@ -421,7 +421,7 @@ getVotes()
 
 ---
 
-## Returns
+### Returns
 
 ```javascript
 {
@@ -432,7 +432,7 @@ getVotes()
 
 ---
 
-## Source
+### Source
 
 Uses
 
@@ -442,15 +442,15 @@ localStorage
 
 ---
 
-# getVoteTs()
+## getVoteTs()
 
-## Purpose
+### Purpose
 
 Returns timestamps of previous votes.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 getVoteTs()
@@ -458,7 +458,7 @@ getVoteTs()
 
 ---
 
-## Example
+### Example
 
 ```json
 {
@@ -468,15 +468,15 @@ getVoteTs()
 
 ---
 
-# votedRecently()
+## votedRecently()
 
-## Purpose
+### Purpose
 
 Determines whether the user has already voted recently.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 votedRecently(osm_id)
@@ -484,7 +484,7 @@ votedRecently(osm_id)
 
 ---
 
-## Returns
+### Returns
 
 ```
 Boolean
@@ -492,7 +492,7 @@ Boolean
 
 ---
 
-## Cooldown
+### Cooldown
 
 ```
 14400000 ms
@@ -502,7 +502,7 @@ Boolean
 
 ---
 
-## Logic
+### Logic
 
 ```
 now - vote_timestamp < 4 hours
@@ -510,15 +510,15 @@ now - vote_timestamp < 4 hours
 
 ---
 
-# go()
+## go()
 
-## Purpose
+### Purpose
 
 Switches between major application pages.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 go(view)
@@ -526,7 +526,7 @@ go(view)
 
 ---
 
-## Parameters
+### Parameters
 
 | Value | Description |
 |---------|------------|
@@ -536,7 +536,7 @@ go(view)
 
 ---
 
-## Internal Actions
+### Internal Actions
 
 Changes active tab
 
@@ -554,7 +554,7 @@ Loads map data
 
 ---
 
-## Related Functions
+### Related Functions
 
 ensureMap()
 
@@ -564,7 +564,7 @@ onMapMove()
 
 ---
 
-# Runtime Initialization
+## Runtime Initialization
 
 The following code runs automatically during startup:
 
@@ -584,7 +584,7 @@ setInterval(rtRefresh,600000);
 
 ---
 
-# Summary
+## Summary
 
 This section documents the fundamental runtime services used throughout the application:
 
@@ -599,15 +599,15 @@ These functions form the foundation upon which all higher-level features (voting
 
 ---
 
-# selectStatus()
+## selectStatus()
 
-## Purpose
+### Purpose
 
 Selects the current fuel status before submission.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 selectStatus(status)
@@ -615,7 +615,7 @@ selectStatus(status)
 
 ---
 
-## Parameters
+### Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -623,7 +623,7 @@ selectStatus(status)
 
 ---
 
-## Supported Values
+### Supported Values
 
 | Value | Meaning |
 |--------|---------|
@@ -634,7 +634,7 @@ selectStatus(status)
 
 ---
 
-## Updates
+### Updates
 
 ```javascript
 S.sel
@@ -642,7 +642,7 @@ S.sel
 
 ---
 
-## Called By
+### Called By
 
 Status buttons
 
@@ -650,15 +650,15 @@ Vote panel
 
 ---
 
-# submitComment()
+## submitComment()
 
-## Purpose
+### Purpose
 
 Submits a station status update to the server.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 async function submitComment()
@@ -666,7 +666,7 @@ async function submitComment()
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 POST /api/comments
@@ -674,7 +674,7 @@ POST /api/comments
 
 ---
 
-## Required Data
+### Required Data
 
 | Field | Required |
 |--------|----------|
@@ -689,7 +689,7 @@ POST /api/comments
 
 ---
 
-## Optional Fields
+### Optional Fields
 
 | Field | Description |
 |--------|-------------|
@@ -700,7 +700,7 @@ POST /api/comments
 
 ---
 
-## Example Payload
+### Example Payload
 
 ```json
 {
@@ -714,7 +714,7 @@ POST /api/comments
 
 ---
 
-## Success Actions
+### Success Actions
 
 - Save local vote
 - Update marker
@@ -724,7 +724,7 @@ POST /api/comments
 
 ---
 
-## Possible Responses
+### Possible Responses
 
 | Code | Meaning |
 |------|---------|
@@ -735,15 +735,15 @@ POST /api/comments
 
 ---
 
-# composeDetail()
+## composeDetail()
 
-## Purpose
+### Purpose
 
 Builds the human-readable station description.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 composeDetail(status,data)
@@ -751,7 +751,7 @@ composeDetail(status,data)
 
 ---
 
-## Returns
+### Returns
 
 Examples
 
@@ -769,7 +769,7 @@ Examples
 
 ---
 
-## Used By
+### Used By
 
 Vote submission
 
@@ -779,15 +779,15 @@ Station cards
 
 ---
 
-# updateShareCard()
+## updateShareCard()
 
-## Purpose
+### Purpose
 
 Refreshes station share information after voting.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 updateShareCard()
@@ -795,7 +795,7 @@ updateShareCard()
 
 ---
 
-## Updates
+### Updates
 
 - Fuel list
 - Status
@@ -804,15 +804,15 @@ updateShareCard()
 
 ---
 
-# stationShareOn()
+## stationShareOn()
 
-## Purpose
+### Purpose
 
 Enables sharing UI after a successful vote.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 stationShareOn()
@@ -820,21 +820,21 @@ stationShareOn()
 
 ---
 
-## Trigger
+### Trigger
 
 Successful vote submission.
 
 ---
 
-# shareAskShow()
+## shareAskShow()
 
-## Purpose
+### Purpose
 
 Displays the "Share this station" prompt.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 shareAskShow()
@@ -842,7 +842,7 @@ shareAskShow()
 
 ---
 
-## Delay
+### Delay
 
 ```javascript
 6000 ms
@@ -852,15 +852,15 @@ Displayed approximately six seconds after a successful vote.
 
 ---
 
-# closePanel()
+## closePanel()
 
-## Purpose
+### Purpose
 
 Closes the station details panel.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 closePanel()
@@ -868,7 +868,7 @@ closePanel()
 
 ---
 
-## Called After
+### Called After
 
 - Vote submission
 - Cancel
@@ -876,15 +876,15 @@ closePanel()
 
 ---
 
-# toast()
+## toast()
 
-## Purpose
+### Purpose
 
 Displays a temporary notification.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 toast(message)
@@ -892,7 +892,7 @@ toast(message)
 
 ---
 
-## Examples
+### Examples
 
 ```
 Vote submitted
@@ -912,15 +912,15 @@ Fuel updated
 
 ---
 
-# showError()
+## showError()
 
-## Purpose
+### Purpose
 
 Displays an error dialog.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 showError(error)
@@ -928,7 +928,7 @@ showError(error)
 
 ---
 
-## Used For
+### Used For
 
 HTTP errors
 
@@ -938,15 +938,15 @@ Unexpected exceptions
 
 ---
 
-# showSuccess()
+## showSuccess()
 
-## Purpose
+### Purpose
 
 Displays a success notification.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 showSuccess(text)
@@ -954,7 +954,7 @@ showSuccess(text)
 
 ---
 
-## Triggered After
+### Triggered After
 
 - Vote
 - Report
@@ -962,15 +962,15 @@ showSuccess(text)
 
 ---
 
-# reportStation()
+## reportStation()
 
-## Purpose
+### Purpose
 
 Reports an invalid or missing station.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 async function reportStation()
@@ -978,7 +978,7 @@ async function reportStation()
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 POST /api/station-not-here
@@ -986,7 +986,7 @@ POST /api/station-not-here
 
 ---
 
-## Authentication
+### Authentication
 
 Uses
 
@@ -998,7 +998,7 @@ header.
 
 ---
 
-## Payload
+### Payload
 
 ```json
 {
@@ -1009,15 +1009,15 @@ header.
 
 ---
 
-# sendThanks()
+## sendThanks()
 
-## Purpose
+### Purpose
 
 Registers a "Thanks" reaction.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 sendThanks()
@@ -1025,7 +1025,7 @@ sendThanks()
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/thanks
@@ -1033,15 +1033,15 @@ GET /api/thanks
 
 ---
 
-# loadMyThanks()
+## loadMyThanks()
 
-## Purpose
+### Purpose
 
 Downloads the user's previous thanks.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 loadMyThanks()
@@ -1049,7 +1049,7 @@ loadMyThanks()
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/thanks/mine
@@ -1057,21 +1057,21 @@ GET /api/thanks/mine
 
 ---
 
-## Authentication
+### Authentication
 
 Requires browser fingerprint.
 
 ---
 
-# markConflict()
+## markConflict()
 
-## Purpose
+### Purpose
 
 Marks a conflicting station status.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 markConflict(osm_id)
@@ -1079,21 +1079,21 @@ markConflict(osm_id)
 
 ---
 
-## Effect
+### Effect
 
 Highlights stations with conflicting user reports.
 
 ---
 
-# updateVoteCounters()
+## updateVoteCounters()
 
-## Purpose
+### Purpose
 
 Updates vote statistics shown in the interface.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 updateVoteCounters()
@@ -1101,7 +1101,7 @@ updateVoteCounters()
 
 ---
 
-## Updates
+### Updates
 
 - Total votes
 - Recent reports
@@ -1109,15 +1109,15 @@ updateVoteCounters()
 
 ---
 
-# setViewSnap()
+## setViewSnap()
 
-## Purpose
+### Purpose
 
 Stores the current station view snapshot.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 setViewSnap(osm_id, views)
@@ -1125,7 +1125,7 @@ setViewSnap(osm_id, views)
 
 ---
 
-## Parameters
+### Parameters
 
 | Parameter | Description |
 |-----------|-------------|
@@ -1134,13 +1134,13 @@ setViewSnap(osm_id, views)
 
 ---
 
-## Purpose
+### Purpose
 
 Avoids unnecessary UI refreshes.
 
 ---
 
-# Summary
+## Summary
 
 These functions implement the application's voting workflow:
 
@@ -1155,21 +1155,21 @@ These functions implement the application's voting workflow:
 
 Together they provide the complete client-side logic for submitting and managing user-generated station reports.
 
-# Functions
+## Functions
 
 This section documents the functions responsible for downloading station data, searching, filtering, and updating map contents.
 
 ---
 
-# loadStations()
+## loadStations()
 
-## Purpose
+### Purpose
 
 Downloads all stations currently visible inside the map viewport.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 async function loadStations()
@@ -1177,7 +1177,7 @@ async function loadStations()
 
 ---
 
-## HTTP Request
+### HTTP Request
 
 ```
 GET /api/stations
@@ -1185,7 +1185,7 @@ GET /api/stations
 
 ---
 
-## Query Parameters
+### Query Parameters
 
 | Parameter | Description |
 |------------|-------------|
@@ -1196,7 +1196,7 @@ GET /api/stations
 
 ---
 
-## Example
+### Example
 
 ```
 GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
@@ -1204,7 +1204,7 @@ GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
 
 ---
 
-## Returns
+### Returns
 
 ```json
 [
@@ -1219,7 +1219,7 @@ GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
 
 ---
 
-## Updates
+### Updates
 
 - Marker cache
 - Cluster layer
@@ -1228,15 +1228,15 @@ GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
 
 ---
 
-# loadNearby()
+## loadNearby()
 
-## Purpose
+### Purpose
 
 Loads nearby stations around the user's position.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 async function loadNearby(lat, lon)
@@ -1244,7 +1244,7 @@ async function loadNearby(lat, lon)
 
 ---
 
-## HTTP Request
+### HTTP Request
 
 ```
 GET /api/nearby
@@ -1252,7 +1252,7 @@ GET /api/nearby
 
 ---
 
-## Example
+### Example
 
 ```
 GET /api/nearby?lat=55.75&lon=37.70&radius_km=20
@@ -1260,7 +1260,7 @@ GET /api/nearby?lat=55.75&lon=37.70&radius_km=20
 
 ---
 
-## Parameters
+### Parameters
 
 | Name | Type |
 |------|------|
@@ -1270,13 +1270,13 @@ GET /api/nearby?lat=55.75&lon=37.70&radius_km=20
 
 ---
 
-## Returns
+### Returns
 
 Station array sorted by distance.
 
 ---
 
-## Called From
+### Called From
 
 - Initial page load
 - GPS update
@@ -1285,15 +1285,15 @@ Station array sorted by distance.
 
 ---
 
-# refreshStations()
+## refreshStations()
 
-## Purpose
+### Purpose
 
 Reloads visible stations.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 refreshStations()
@@ -1301,7 +1301,7 @@ refreshStations()
 
 ---
 
-## Actions
+### Actions
 
 - Clears outdated markers
 - Downloads fresh data
@@ -1310,15 +1310,15 @@ refreshStations()
 
 ---
 
-# reloadStations()
+## reloadStations()
 
-## Purpose
+### Purpose
 
 Forces a complete station reload.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 reloadStations()
@@ -1326,21 +1326,21 @@ reloadStations()
 
 ---
 
-## Difference
+### Difference
 
 Unlike `refreshStations()`, cached objects are discarded before downloading new data.
 
 ---
 
-# searchStations()
+## searchStations()
 
-## Purpose
+### Purpose
 
 Searches stations by user query.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 searchStations(query)
@@ -1348,7 +1348,7 @@ searchStations(query)
 
 ---
 
-## HTTP Request
+### HTTP Request
 
 ```
 GET /api/search?q=
@@ -1356,7 +1356,7 @@ GET /api/search?q=
 
 ---
 
-## Example
+### Example
 
 ```javascript
 searchStations("Лукойл")
@@ -1364,7 +1364,7 @@ searchStations("Лукойл")
 
 ---
 
-## Response
+### Response
 
 ```json
 [
@@ -1377,7 +1377,7 @@ searchStations("Лукойл")
 
 ---
 
-## Updates
+### Updates
 
 Search panel
 
@@ -1387,15 +1387,15 @@ Result list
 
 ---
 
-# clearSearch()
+## clearSearch()
 
-## Purpose
+### Purpose
 
 Clears the current search.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 clearSearch()
@@ -1403,7 +1403,7 @@ clearSearch()
 
 ---
 
-## Actions
+### Actions
 
 - Removes search text
 - Hides suggestions
@@ -1411,15 +1411,15 @@ clearSearch()
 
 ---
 
-# loadCities()
+## loadCities()
 
-## Purpose
+### Purpose
 
 Searches available cities.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 loadCities(query)
@@ -1427,7 +1427,7 @@ loadCities(query)
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/cities
@@ -1435,7 +1435,7 @@ GET /api/cities
 
 ---
 
-## Example
+### Example
 
 ```
 GET /api/cities?q=Москва
@@ -1443,21 +1443,21 @@ GET /api/cities?q=Москва
 
 ---
 
-## Returns
+### Returns
 
 List of matching cities.
 
 ---
 
-# reverseCity()
+## reverseCity()
 
-## Purpose
+### Purpose
 
 Determines city by coordinates.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 reverseCity(lat, lon)
@@ -1465,7 +1465,7 @@ reverseCity(lat, lon)
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/reverse-city
@@ -1473,7 +1473,7 @@ GET /api/reverse-city
 
 ---
 
-## Parameters
+### Parameters
 
 | Name | Type |
 |------|------|
@@ -1482,7 +1482,7 @@ GET /api/reverse-city
 
 ---
 
-## Returns
+### Returns
 
 ```json
 {
@@ -1492,15 +1492,15 @@ GET /api/reverse-city
 
 ---
 
-# geoIp()
+## geoIp()
 
-## Purpose
+### Purpose
 
 Gets approximate user location from IP address.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 geoIp()
@@ -1508,7 +1508,7 @@ geoIp()
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/geoip
@@ -1516,21 +1516,21 @@ GET /api/geoip
 
 ---
 
-## Uses
+### Uses
 
 Fallback when GPS is unavailable.
 
 ---
 
-# loadCityLive()
+## loadCityLive()
 
-## Purpose
+### Purpose
 
 Downloads live city statistics.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 loadCityLive(lat, lon)
@@ -1538,7 +1538,7 @@ loadCityLive(lat, lon)
 
 ---
 
-## Endpoint
+### Endpoint
 
 ```
 GET /api/city/live
@@ -1546,7 +1546,7 @@ GET /api/city/live
 
 ---
 
-## Example
+### Example
 
 ```
 GET /api/city/live?lat=55.75&lon=37.61
@@ -1554,7 +1554,7 @@ GET /api/city/live?lat=55.75&lon=37.61
 
 ---
 
-## Displays
+### Displays
 
 - Number of active stations
 - Recent reports
@@ -1563,15 +1563,15 @@ GET /api/city/live?lat=55.75&lon=37.61
 
 ---
 
-# onMapMove()
+## onMapMove()
 
-## Purpose
+### Purpose
 
 Handles map movement.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 onMapMove()
@@ -1579,7 +1579,7 @@ onMapMove()
 
 ---
 
-## Triggered By
+### Triggered By
 
 - Drag
 - Zoom
@@ -1588,7 +1588,7 @@ onMapMove()
 
 ---
 
-## Actions
+### Actions
 
 - Calculates new bounds
 - Requests visible stations
@@ -1597,15 +1597,15 @@ onMapMove()
 
 ---
 
-# updateVisibleStations()
+## updateVisibleStations()
 
-## Purpose
+### Purpose
 
 Updates the list of stations currently visible on screen.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 updateVisibleStations()
@@ -1613,7 +1613,7 @@ updateVisibleStations()
 
 ---
 
-## Updates
+### Updates
 
 - Sidebar
 - Marker visibility
@@ -1621,15 +1621,15 @@ updateVisibleStations()
 
 ---
 
-# filterStations()
+## filterStations()
 
-## Purpose
+### Purpose
 
 Applies current filters.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 filterStations()
@@ -1637,7 +1637,7 @@ filterStations()
 
 ---
 
-## Supported Filters
+### Supported Filters
 
 - Fuel available
 - Queue
@@ -1647,15 +1647,15 @@ filterStations()
 
 ---
 
-# sortStations()
+## sortStations()
 
-## Purpose
+### Purpose
 
 Sorts station list.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 sortStations()
@@ -1663,7 +1663,7 @@ sortStations()
 
 ---
 
-## Sorting Modes
+### Sorting Modes
 
 - Distance
 - Activity
@@ -1672,15 +1672,15 @@ sortStations()
 
 ---
 
-# updateStationCounters()
+## updateStationCounters()
 
-## Purpose
+### Purpose
 
 Updates counters displayed in the interface.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 updateStationCounters()
@@ -1688,7 +1688,7 @@ updateStationCounters()
 
 ---
 
-## Counters
+### Counters
 
 - Visible stations
 - Nearby stations
@@ -1697,15 +1697,15 @@ updateStationCounters()
 
 ---
 
-# refreshNearbyPanel()
+## refreshNearbyPanel()
 
-## Purpose
+### Purpose
 
 Refreshes the nearby stations sidebar.
 
 ---
 
-## Signature
+### Signature
 
 ```javascript
 refreshNearbyPanel()
@@ -1713,7 +1713,7 @@ refreshNearbyPanel()
 
 ---
 
-## Called After
+### Called After
 
 - GPS update
 - Map movement
@@ -1722,7 +1722,7 @@ refreshNearbyPanel()
 
 ---
 
-# Summary
+## Summary
 
 These functions implement the application's data-loading pipeline:
 

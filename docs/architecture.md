@@ -13,7 +13,7 @@ No backend source code was used.
 
 ---
 
-# High-Level Overview
+## High-Level Overview
 
 The application is a **Single Page Application (SPA)** that communicates with the backend exclusively through HTTP requests.
 
@@ -28,7 +28,7 @@ Instead, the frontend relies on **continuous HTTP polling** to keep the interfac
 
 ---
 
-# Architecture Diagram
+## Architecture Diagram
 
 ```text
                     Browser
@@ -57,11 +57,11 @@ Instead, the frontend relies on **continuous HTTP polling** to keep the interfac
 
 ---
 
-# Main Components
+## Main Components
 
 The frontend can be divided into several logical components.
 
-## Map Layer
+### Map Layer
 
 Responsible for:
 
@@ -79,7 +79,7 @@ GET /api/stations
 
 ---
 
-## Nearby Layer
+### Nearby Layer
 
 Maintains nearby stations around the current user location.
 
@@ -97,7 +97,7 @@ Observed behavior:
 
 ---
 
-## Voting Layer
+### Voting Layer
 
 Responsible for:
 
@@ -117,7 +117,7 @@ POST /api/comments/{osm_id}/report
 
 ---
 
-## Runtime Token Layer
+### Runtime Token Layer
 
 Before mutation requests the frontend periodically refreshes runtime tokens.
 
@@ -136,7 +136,7 @@ Observed behavior:
 
 ---
 
-## Station Suggestion Layer
+### Station Suggestion Layer
 
 Allows users to submit missing stations.
 
@@ -151,7 +151,7 @@ GET /api/station-suggestions/mine
 
 ---
 
-## Analytics Layer
+### Analytics Layer
 
 Collects anonymous usage metrics.
 
@@ -170,7 +170,7 @@ Examples:
 
 ---
 
-# Runtime State
+## Runtime State
 
 The frontend maintains several independent runtime states.
 
@@ -188,7 +188,7 @@ Most state exists only in memory.
 
 ---
 
-# Persistent Storage
+## Persistent Storage
 
 Several values are stored in Local Storage.
 
@@ -204,7 +204,7 @@ Known keys:
 
 ---
 
-# Request Flow
+## Request Flow
 
 A typical session follows this sequence.
 
@@ -238,7 +238,7 @@ Voting / Comments / Reports
 
 ---
 
-# Polling Model
+## Polling Model
 
 The application uses polling rather than persistent connections.
 
@@ -260,7 +260,7 @@ Characteristics:
 
 ---
 
-# Request Lifecycle
+## Request Lifecycle
 
 Typical request flow:
 
@@ -285,7 +285,7 @@ UI update
 
 ---
 
-# Token Dependencies
+## Token Dependencies
 
 Mutation endpoints depend on runtime tokens.
 
@@ -302,7 +302,7 @@ Read-only endpoints generally do not require tokens.
 
 ---
 
-# Error Handling
+## Error Handling
 
 Observed client behavior:
 
@@ -325,11 +325,11 @@ Typical HTTP responses:
 
 ---
 
-# Reliability Characteristics
+## Reliability Characteristics
 
 Observed during runtime:
 
-## /api/nearby
+### /api/nearby
 
 - usually fast
 - frequently requested
@@ -337,7 +337,7 @@ Observed during runtime:
 
 ---
 
-## /api/stations
+### /api/stations
 
 - noticeably slower
 - viewport dependent
@@ -345,7 +345,7 @@ Observed during runtime:
 
 ---
 
-## /api/vt
+### /api/vt
 
 Observed behavior:
 
@@ -355,7 +355,7 @@ Observed behavior:
 
 ---
 
-## /api/rt
+### /api/rt
 
 Generally faster than VT.
 
@@ -363,7 +363,7 @@ Used for authenticated request headers.
 
 ---
 
-# Network Characteristics
+## Network Characteristics
 
 Observed protocol:
 
@@ -380,7 +380,7 @@ No binary protocol has been observed.
 
 ---
 
-# Security Model
+## Security Model
 
 The application does not require user accounts.
 
@@ -394,7 +394,7 @@ Instead it combines several anonymous mechanisms:
 
 ---
 
-# Client Architecture Summary
+## Client Architecture Summary
 
 The frontend architecture can be summarized as:
 
@@ -409,7 +409,7 @@ The frontend architecture can be summarized as:
 
 ---
 
-# Limitations
+## Limitations
 
 This document describes **observed frontend behavior only**.
 

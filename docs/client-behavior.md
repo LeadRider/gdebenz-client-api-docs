@@ -13,7 +13,7 @@ No backend source code was used.
 
 ---
 
-# Overview
+## Overview
 
 The GdeBenz frontend is implemented as a **Single Page Application (SPA)**.
 
@@ -23,7 +23,7 @@ The client maintains its own runtime state and synchronizes it with the backend 
 
 ---
 
-# Client Lifecycle
+## Client Lifecycle
 
 A typical client session follows this sequence.
 
@@ -63,7 +63,7 @@ Wait for user interaction
 
 ---
 
-# Application Initialization
+## Application Initialization
 
 During startup the frontend initializes several independent subsystems.
 
@@ -79,7 +79,7 @@ Observed initialization includes:
 
 ---
 
-# Runtime State
+## Runtime State
 
 The frontend maintains a number of runtime objects in memory.
 
@@ -99,7 +99,7 @@ Most runtime state exists only while the page is open.
 
 ---
 
-# Persistent State
+## Persistent State
 
 Some values survive page reloads.
 
@@ -115,7 +115,7 @@ Observed Local Storage keys
 
 ---
 
-# Event-Driven Updates
+## Event-Driven Updates
 
 Most network activity originates from UI events.
 
@@ -133,7 +133,7 @@ Each event may trigger one or more HTTP requests.
 
 ---
 
-# Map Interaction
+## Map Interaction
 
 Moving the map generates additional requests.
 
@@ -154,7 +154,7 @@ Visible stations are refreshed after viewport updates.
 
 ---
 
-# Station Selection
+## Station Selection
 
 Selecting a station triggers additional requests.
 
@@ -175,7 +175,7 @@ Load station details
 
 ---
 
-# Voting Workflow
+## Voting Workflow
 
 Submitting a vote follows the observed sequence.
 
@@ -200,7 +200,7 @@ Refresh station information
 
 ---
 
-# Token Management
+## Token Management
 
 The frontend periodically refreshes runtime tokens.
 
@@ -220,7 +220,7 @@ Observed behavior
 
 ---
 
-# Polling
+## Polling
 
 The frontend periodically synchronizes data.
 
@@ -239,7 +239,7 @@ Updates rely entirely on repeated HTTP requests rather than WebSockets or Server
 
 ---
 
-# Duplicate Requests
+## Duplicate Requests
 
 During runtime the client may generate identical requests.
 
@@ -262,7 +262,7 @@ No request deduplication was observed.
 
 ---
 
-# Parallel Requests
+## Parallel Requests
 
 Several requests may execute simultaneously.
 
@@ -279,7 +279,7 @@ The frontend does not appear to serialize unrelated requests.
 
 ---
 
-# Cache Busting
+## Cache Busting
 
 Some requests include an additional query parameter.
 
@@ -296,7 +296,7 @@ Observed purpose
 
 ---
 
-# Retry Behavior
+## Retry Behavior
 
 Some requests appear to be retried after temporary failures.
 
@@ -317,7 +317,7 @@ Retry logic appears to be implemented on the client.
 
 ---
 
-# Error Handling
+## Error Handling
 
 Observed client behavior
 
@@ -340,7 +340,7 @@ Typical HTTP responses
 
 ---
 
-# Rendering
+## Rendering
 
 The interface updates asynchronously.
 
@@ -363,7 +363,7 @@ No full page reload is required.
 
 ---
 
-# Network Characteristics
+## Network Characteristics
 
 Observed properties
 
@@ -376,7 +376,7 @@ Observed properties
 
 ---
 
-# Client Characteristics
+## Client Characteristics
 
 Observed architectural characteristics
 
@@ -392,7 +392,7 @@ Observed architectural characteristics
 
 ---
 
-# Limitations
+## Limitations
 
 This document describes **observed frontend behavior only**.
 

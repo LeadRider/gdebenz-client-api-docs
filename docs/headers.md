@@ -6,7 +6,7 @@ The information was collected from browser DevTools and analysis of network traf
 
 ---
 
-# Overview
+## Overview
 
 The application communicates exclusively over HTTPS.
 
@@ -21,7 +21,7 @@ Some requests additionally include runtime authentication tokens.
 
 ---
 
-# Common Request Headers
+## Common Request Headers
 
 Typical requests contain:
 
@@ -60,7 +60,7 @@ Sec-GPC: 1
 
 ---
 
-# JSON Requests
+## JSON Requests
 
 Requests with JSON bodies additionally include:
 
@@ -78,7 +78,7 @@ Content-Type: application/json
 
 ---
 
-# Runtime Headers
+## Runtime Headers
 
 Some authenticated requests include:
 
@@ -100,7 +100,7 @@ GET /api/rt
 
 ---
 
-# Cookies
+## Cookies
 
 Typical requests send browser cookies.
 
@@ -122,7 +122,7 @@ These cookies are primarily used by DDoS protection and analytics.
 
 ---
 
-# Cache Headers
+## Cache Headers
 
 Observed cache-related headers include:
 
@@ -146,7 +146,7 @@ GET /api/nearby?...&_=1783326272683
 
 ---
 
-# Security Headers
+## Security Headers
 
 Observed response headers:
 
@@ -171,7 +171,7 @@ includeSubDomains
 
 ---
 
-# Compression
+## Compression
 
 Observed response compression:
 
@@ -190,7 +190,7 @@ zstd
 
 ---
 
-# Content Types
+## Content Types
 
 Observed response types:
 
@@ -205,7 +205,7 @@ Observed response types:
 
 ---
 
-# Response Headers
+## Response Headers
 
 Frequently observed response headers:
 
@@ -226,7 +226,7 @@ X-Content-Type-Options
 
 ---
 
-# Server Header
+## Server Header
 
 Observed example:
 
@@ -238,7 +238,7 @@ This indicates requests are processed through DDoS-Guard before reaching the app
 
 ---
 
-# Set-Cookie
+## Set-Cookie
 
 Observed examples:
 
@@ -261,7 +261,7 @@ These cookies are periodically refreshed.
 
 ---
 
-# CORS
+## CORS
 
 Observed requests are generally:
 
@@ -283,7 +283,7 @@ Cross-origin API usage was not observed during analysis.
 
 ---
 
-# Authentication Headers
+## Authentication Headers
 
 No traditional authentication headers were observed.
 
@@ -300,7 +300,7 @@ Authentication relies on runtime tokens contained in request headers or JSON pay
 
 ---
 
-# Browser Client Hints
+## Browser Client Hints
 
 Modern browsers may additionally send:
 
@@ -314,7 +314,7 @@ These headers depend on browser implementation.
 
 ---
 
-# Typical GET Request
+## Typical GET Request
 
 ```http
 GET /api/nearby?lat=55.75&lon=37.61&radius_km=20 HTTP/2
@@ -332,7 +332,7 @@ Cookie: __ddg1_=...
 
 ---
 
-# Typical POST Request
+## Typical POST Request
 
 ```http
 POST /api/comments HTTP/2
@@ -348,7 +348,7 @@ X-RT: <runtime-token>
 
 ---
 
-# Observed Characteristics
+## Observed Characteristics
 
 The client consistently exhibits the following HTTP characteristics:
 
@@ -366,7 +366,7 @@ The client consistently exhibits the following HTTP characteristics:
 
 ---
 
-# Notes
+## Notes
 
 This document describes only headers observed from the public web client.
 

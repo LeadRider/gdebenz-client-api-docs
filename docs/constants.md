@@ -4,7 +4,7 @@ This document describes constants, configuration values, enumerations, and runti
 
 ---
 
-# Status Types
+## Status Types
 
 The client defines four primary station status values.
 
@@ -17,7 +17,7 @@ The client defines four primary station status values.
 
 ---
 
-## Status Object
+### Status Object
 
 ```javascript
 ST = {
@@ -51,7 +51,7 @@ ST = {
 
 ---
 
-# Fuel Grades
+## Fuel Grades
 
 The client supports multiple fuel grades.
 
@@ -77,7 +77,7 @@ FUEL_GRADES = [
 
 ---
 
-# Vote Cooldown
+## Vote Cooldown
 
 ```
 4 hours
@@ -91,7 +91,7 @@ Milliseconds
 
 ---
 
-# Visitor Token Lifetime
+## Visitor Token Lifetime
 
 ```
 1800 seconds
@@ -118,7 +118,7 @@ Example
 
 ---
 
-# VT Refresh Interval
+## VT Refresh Interval
 
 ```javascript
 900000 ms
@@ -136,7 +136,7 @@ setInterval(vtRefresh,900000)
 
 ---
 
-# RT Refresh Interval
+## RT Refresh Interval
 
 ```javascript
 600000 ms
@@ -154,7 +154,7 @@ setInterval(rtRefresh,600000)
 
 ---
 
-# Nearby Radius
+## Nearby Radius
 
 Default nearby search radius
 
@@ -170,7 +170,7 @@ Example
 
 ---
 
-# Nearby Vote Distance
+## Nearby Vote Distance
 
 Votes are considered "on-site" if
 
@@ -186,7 +186,7 @@ distance_km <= 0.3
 
 ---
 
-# Minimum Map Zoom
+## Minimum Map Zoom
 
 ```javascript
 MIN_ZOOM = 9
@@ -194,7 +194,7 @@ MIN_ZOOM = 9
 
 ---
 
-# Default Map Center
+## Default Map Center
 
 ```javascript
 MOSCOW = [
@@ -208,9 +208,9 @@ MOSCOW = [
 
 ---
 
-# Token Names
+## Token Names
 
-## Visitor Token
+### Visitor Token
 
 ```
 __VT
@@ -218,7 +218,7 @@ __VT
 
 ---
 
-## Report Token
+### Report Token
 
 ```
 __RT
@@ -226,7 +226,7 @@ __RT
 
 ---
 
-## Comment Token
+### Comment Token
 
 ```
 _cvt
@@ -234,7 +234,7 @@ _cvt
 
 ---
 
-## Cloudflare Token
+### Cloudflare Token
 
 ```
 _cfToken
@@ -242,7 +242,7 @@ _cfToken
 
 ---
 
-# Local Storage Keys
+## Local Storage Keys
 
 | Key | Description |
 |------|-------------|
@@ -254,7 +254,7 @@ _cfToken
 
 ---
 
-# Browser Events
+## Browser Events
 
 VT refresh
 
@@ -280,7 +280,7 @@ visibilitychange
 
 ---
 
-# Browser Fingerprint
+## Browser Fingerprint
 
 Hash algorithm
 
@@ -305,7 +305,7 @@ Result length
 
 ---
 
-# Supported Themes
+## Supported Themes
 
 ```
 light
@@ -320,7 +320,7 @@ gas_theme
 
 ---
 
-# Supported HTTP Methods
+## Supported HTTP Methods
 
 ```
 GET
@@ -329,7 +329,7 @@ POST
 
 ---
 
-# Supported Content Type
+## Supported Content Type
 
 ```
 application/json
@@ -337,7 +337,7 @@ application/json
 
 ---
 
-# Default Request Headers
+## Default Request Headers
 
 ```http
 Content-Type: application/json
@@ -353,7 +353,7 @@ X-RT: <report token>
 
 ---
 
-# Supported Map Providers
+## Supported Map Providers
 
 Leaflet
 
@@ -381,7 +381,7 @@ russia.pmtiles
 
 ---
 
-# External Services
+## External Services
 
 Yandex Metrica
 
@@ -439,7 +439,7 @@ https://max.ru/
 
 ---
 
-# Runtime Constants
+## Runtime Constants
 
 Vote timeout
 
@@ -489,7 +489,7 @@ Geo refresh timeout
 
 ---
 
-# HTTP Status Codes
+## HTTP Status Codes
 
 | Code | Meaning |
 |-------|----------|
@@ -504,7 +504,7 @@ Geo refresh timeout
 
 ---
 
-# Demo Mode
+## Demo Mode
 
 ```javascript
 DEMO
@@ -516,7 +516,7 @@ When enabled, votes are simulated locally.
 
 ---
 
-# Smart Pick
+## Smart Pick
 
 ```javascript
 PICK_V2
@@ -526,7 +526,7 @@ Enables Smart Pick functionality.
 
 ---
 
-# Status Labels
+## Status Labels
 
 | Value | UI Label |
 |---------|----------|
@@ -537,7 +537,7 @@ Enables Smart Pick functionality.
 
 ---
 
-# Default Colors
+## Default Colors
 
 | Status | Color |
 |---------|---------|
@@ -548,7 +548,7 @@ Enables Smart Pick functionality.
 
 ---
 
-# Default Endpoints
+## Default Endpoints
 
 | Endpoint | Purpose |
 |-----------|----------|
@@ -563,7 +563,7 @@ Enables Smart Pick functionality.
 
 ---
 
-# Runtime Limits
+## Runtime Limits
 
 | Parameter | Value |
 |------------|-------|
@@ -579,7 +579,7 @@ Enables Smart Pick functionality.
 
 ---
 
-# Summary
+## Summary
 
 The GdeBenz client relies on a small set of constants that define:
 

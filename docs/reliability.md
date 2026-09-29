@@ -4,7 +4,7 @@ This document describes how the GdeBenz web client behaves under unstable networ
 
 ---
 
-# Overview
+## Overview
 
 The frontend is designed to continue functioning even when some backend endpoints are temporarily unavailable.
 
@@ -21,7 +21,7 @@ Observed reliability mechanisms include:
 
 ---
 
-# Automatic Retries
+## Automatic Retries
 
 Some requests are automatically retried after failure.
 
@@ -51,7 +51,7 @@ async function fetchWithRetry(url, retries = 2) {
 
 ---
 
-# 504 Recovery
+## 504 Recovery
 
 The endpoint
 
@@ -88,7 +88,7 @@ The application continues working while waiting.
 
 ---
 
-# Independent Polling
+## Independent Polling
 
 Each subsystem refreshes independently.
 
@@ -106,7 +106,7 @@ Failure of one endpoint does not stop the others.
 
 ---
 
-# Token Refresh
+## Token Refresh
 
 Authentication tokens are refreshed independently.
 
@@ -126,7 +126,7 @@ If one refresh fails, the other continues normally.
 
 ---
 
-# Nearby Requests
+## Nearby Requests
 
 Nearby station requests are repeatedly executed.
 
@@ -142,7 +142,7 @@ The newest response replaces previous map data.
 
 ---
 
-# Viewport Requests
+## Viewport Requests
 
 Large viewport requests may require several seconds.
 
@@ -162,7 +162,7 @@ The UI remains responsive while data loads.
 
 ---
 
-# Non-blocking UI
+## Non-blocking UI
 
 The frontend does not block rendering while waiting for requests.
 
@@ -175,7 +175,7 @@ Examples:
 
 ---
 
-# Graceful Degradation
+## Graceful Degradation
 
 Temporary endpoint failures affect only the corresponding feature.
 
@@ -203,7 +203,7 @@ Result:
 
 ---
 
-# Periodic Refresh
+## Periodic Refresh
 
 Several endpoints are periodically refreshed.
 
@@ -223,7 +223,7 @@ The client keeps displayed information current without requiring a page reload.
 
 ---
 
-# Cache Busting
+## Cache Busting
 
 Some requests include a timestamp parameter.
 
@@ -241,7 +241,7 @@ Purpose:
 
 ---
 
-# Slow Requests
+## Slow Requests
 
 The frontend tolerates slow responses.
 
@@ -257,7 +257,7 @@ Slow responses do not freeze the application.
 
 ---
 
-# Parallel Requests
+## Parallel Requests
 
 Multiple requests may execute simultaneously.
 
@@ -279,7 +279,7 @@ No strict ordering is required.
 
 ---
 
-# Failure Isolation
+## Failure Isolation
 
 Each request is handled independently.
 
@@ -306,7 +306,7 @@ The application continues operating with reduced functionality.
 
 ---
 
-# Observed Reliability Characteristics
+## Observed Reliability Characteristics
 
 The client demonstrates the following reliability properties:
 
@@ -322,7 +322,7 @@ The client demonstrates the following reliability properties:
 
 ---
 
-# Notes
+## Notes
 
 This document describes client-side behavior only.
 
