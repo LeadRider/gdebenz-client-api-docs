@@ -545,6 +545,60 @@ Example bodies
 
 ---
 
+## POST /api/price
+
+Submit a fuel price for a station. Requires a valid `cvt` (card/visitor token) for the station.
+
+### Request
+
+```json
+{
+    "osm_id": "268902927",
+    "fp": "<fingerprint>",
+    "prices": {"95": 55.5, "92": 52.0},
+    "vt": "<visitor token>",
+    "cvt": "<card visitor token>"
+}
+```
+
+`prices` keys are fuel grades (`92`, `95`, `95+`, `98`, `100`, `ДТ`); values are rubles per litre.
+
+### Responses
+
+| Code | Body | Meaning |
+|------|------|---------|
+| 200 | `{"price_rejected":[{"g":"95","lo":..,"hi":..}]}` | Accepted (empty array) or per-grade out-of-range rejections |
+| 403 | `{"detail":"cvt_required"}` | Missing/invalid `cvt` (card not open) |
+| 409 | | Price already confirmed today, or station not marked within 12h |
+
+If `price_rejected` is non-empty, accepted grades are stored and rejected ones reported to the user.
+
+---
+
+## GET /api/ad/slot
+
+Returns the current ad slot payload for the client.
+
+### Response
+
+```json
+{"ad":null}
+```
+
+---
+
+## POST /api/ad/event
+
+Ad impression/click event beacon.
+
+### Response
+
+```json
+{"ok":false}
+```
+
+---
+
 ## GET /api/rum
 
 Real User Monitoring endpoint.
@@ -561,6 +615,8 @@ Observed metrics
 - Timing
 - Navigation performance
 
+**Observed: `404 {"detail":"Not Found"}`** — endpoint not currently exposed. RUM beacons are sent via `POST`/`sendBeacon` instead; the `GET` form is not accepted.
+
 ---
 
 ## GET /api/thanks
@@ -572,6 +628,8 @@ Example
 ```
 GET /api/thanks?osm_id=268902927
 ```
+
+**Observed: `404 {"detail":"Not Found"}`** — endpoint not currently exposed.
 
 ---
 
