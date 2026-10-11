@@ -82,7 +82,7 @@ https://gdebenz.ru
 
 | Method | Count |
 |---------|------:|
-| GET | 20 |
+| GET | 21 |
 | POST | 5 |
 
 ---
@@ -119,6 +119,7 @@ Accessible without authentication:
 - `/api/px`
 - `/api/rum`
 - `/api/thanks`
+- `/api/comments/{osm_id}`
 
 ---
 
@@ -143,6 +144,7 @@ Require one or more client-generated security mechanisms:
 |------|---------|
 | 200 | OK |
 | 400 | Bad Request |
+| 401 | Unauthorized |
 | 403 | Forbidden |
 | 404 | Not Found |
 | 409 | Conflict |
@@ -209,12 +211,12 @@ Require one or more client-generated security mechanisms:
 
 | Metric | Value |
 |--------|------:|
-| Total Endpoints | **25** |
-| GET Endpoints | **20** |
+| Total Endpoints | **26** |
+| GET Endpoints | **21** |
 | POST Endpoints | **5** |
 | Public Endpoints | **18** |
-| Protected Endpoints | **7** |
-| Authentication Tokens | **VT, RT** |
+| Protected Endpoints | **8** |
+| Authentication Tokens | **VT, RT, CVT** |
 | Fingerprint Protected | **6** |
 | HTTPS Only | **Yes** |
 | JSON API | **Yes** |

@@ -546,6 +546,44 @@ GET /api/station-suggestions/mine
 
 ---
 
+## GET /api/comments/{osm_id}
+
+Station detail with fuel status. Returns the `cvt` field used for voting.
+
+### Request
+
+```
+GET /api/comments/{osm_id}?fp={fingerprint}
+```
+
+### Response
+
+```json
+{"status":"yes","confirmations":10,"pricesNow":{...},"cvt":"23d19b9683fd373b1ff7e415","myMark":null}
+```
+
+---
+
+## GET /api/comments/{osm_id}/recent
+
+Recent votes for a station, newest first.
+
+### Request
+
+```
+GET /api/comments/{osm_id}/recent?limit=12&fp={fingerprint}
+```
+
+### Response
+
+```json
+[{"status":"yes","detail":"92,95,ДТ","created_at":"2026-10-11 15:32:13","edited":false,"on_site":true,"svc":true}]
+```
+
+Fields: `status`, `detail`, `created_at`, `edited`, `on_site`, `svc`, `author_reliable`, `author_tier`, `acct_ok`.
+
+---
+
 ## POST /api/comments
 
 Submits a vote.
@@ -592,7 +630,7 @@ A request missing them returns **`422`** (not `403`).
 ### Related comment endpoints
 
 - `POST /api/comments-onsite` — body `{comment_id, osm_id, cvt}`. Requires authorization; anonymous call returns **`401 {"detail":"Unauthorized"}`**.
-- `POST /api/comments-badges` — body `{items:[[comment_id, author_id], ...]}`. Public. Response `{reliable:[], onsite:[], cos:{}, tiers:{}}`.
+- `POST /api/comments-badges` — body `{items:["<osm_id>", ...]}` (array of **string** ids). Public. Response `{reliable:[], onsite:[], cos:{}, tiers:{}}`. Passing objects returns `500`.
 
 ---
 
