@@ -23,6 +23,8 @@ https://gdebenz.ru
 | GET | /api/vt | Get Visitor Token |
 | GET | /api/rt | Get Report Token |
 | GET | /api/cfg | Load client configuration |
+| GET | /api/ad/slot | Ad slot config `?cid=&pv=` (cache:no-store) |
+| POST | /api/ad/event | Ad impression/click `{cid,fmt,kind,tok,event_id,geo_city}` (keepalive) |
 | GET | /api/cities | Search cities |
 | GET | /api/city/live | Live city statistics |
 | GET | /api/geoip | GeoIP lookup |
@@ -32,6 +34,10 @@ https://gdebenz.ru
 | GET | /api/nearby | Nearby stations |
 | GET | /api/views | Station view statistics |
 | GET | /api/trust | Trust information |
+| POST | /api/eco | Submit eco/parking report `{osm_id,cls,fp,vt,...}` |
+| POST | /api/eco/undo | Undo own eco mark `{osm_id,fp}` |
+| GET | /api/eco/{osm_id} | Eco state for station |
+| GET | /api/friends | Friends list / status (`?`+q, 404 = off) |
 | GET | /api/share | Share metadata |
 | GET | /api/share-snapshot | Share image snapshot |
 | GET | /api/pwa | Progressive Web App configuration |
@@ -51,6 +57,24 @@ https://gdebenz.ru
 | POST | /api/station-suggestions/resolve | Resolve suggestion |
 
 ---
+
+## GET /api/ad/slot
+
+Returns ad slot config for a city. No slot when `hide`/`!ad`.
+
+```
+GET /api/ad/slot?cid=<city>&pv=<pageview>
+```
+
+Response fields: `geo_in`, `cap_free`, `hide`, `ad` (`left`, `kv`, `erid`, `start`, `view.ratio_pct`).
+
+## POST /api/ad/event
+
+Ad impression/click beacon, `keepalive:true`.
+
+```json
+{ "cid":"...", "fmt":"format_1", "kind":"show|click", "tok":"...", "event_id":"...", "geo_city":"..." }
+```
 
 ## GET /api/vt
 
