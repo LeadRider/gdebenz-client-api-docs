@@ -878,6 +878,18 @@ Purpose
 - Detect pending requests
 - Detect banned users
 
+### Validation (observed)
+
+Schema requires `lat` and `lon`; omitting them yields **`422`** with `loc: ["body","lat"]` / `["body","lon"]`. Note `map_url` is **not** a recognized field — the check expects coordinates (the URL is resolved separately via `/resolve`).
+
+With `lat`/`lon` present and a dummy `fp`:
+
+```json
+{"candidates":[],"has_hard":false,"has_block":false,"has_pending":false,"pending":[],"banned":false,"excluded_point":null}
+```
+
+Anonymous (no `vt`/`cf`) — only `fp` is required.
+
 ---
 
 ## POST /api/station-suggestions/resolve
