@@ -296,6 +296,8 @@ Response: `{code,lat,lon,city,launch,slug}`.
 {"code":"RU","lat":51.7157,"lon":39.1606,"city":"Воронеж","launch":false,"slug":"voronezh"}
 ```
 
+Observed 2026-10-11: `200` with the same shape. The location is resolved from the requesting IP, so the returned city reflects the server/VPN egress, not any client-supplied coordinate. Anonymous, no token required; `launch` indicates a city-launch flag (here `false`).
+
 ---
 
 ## GET /api/reverse-city
@@ -321,6 +323,8 @@ Response: `{city,slug}`.
 {"city":"Москва","slug":"moskva"}
 ```
 
+Observed 2026-10-11: `200 {"city":"Москва","slug":"moskva"}` for `lat=55.75&lon=37.61`. Unrounded coordinates are accepted (no `301`).
+
 ---
 
 ## GET /api/search
@@ -340,6 +344,20 @@ Parameters
 | q | string |
 
 Per-station: `osm_id`, `brand`, `name`, `addr`, `lat`, `lon`, `distance_km` (null without origin), `status`. Note `osm_id` may be a **string** user-submitted id (`usr_...`) rather than a numeric OSM id.
+
+### Origin parameters (observed 2026-10-11)
+
+Supplying `lat` and `lon` fills `distance_km` and sorts results ascending by distance:
+
+```
+GET /api/search?q=лукойл&lat=55.75&lon=37.61
+```
+
+```json
+{"stations":[{"osm_id":"365383468","brand":"Лукойл","name":"Лукойл","addr":"улица Коровий Вал, 9б","lat":55.7293559,"lon":37.617096,"distance_km":2.3,"status":"no"}]}
+```
+
+Without `lat`/`lon`, `distance_km` is `null` and results are unsorted.
 
 > Non-ASCII `q` must be percent-encoded. A raw UTF-8 query string yields `400 Invalid HTTP request received` (uvicorn); use `curl -G --data-urlencode 'q=лукойл'`.
 
