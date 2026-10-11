@@ -338,6 +338,24 @@ Per-station: `osm_id`, `brand`, `name`, `addr`, `lat`, `lon`, `distance_km` (nul
 
 ## GET /api/stations
 
+Stations within a bounding box. Returns a **bare array** (not an object wrapper).
+
+### Request
+
+```
+GET /api/stations?lat1=55.7&lon1=37.5&lat2=55.8&lon2=37.7
+```
+
+### Response
+
+```json
+[{"osm_id":"244205852","name":"Роснефть","brand":"Роснефть","lat":55.7012509,"lon":37.605104,"addr":"Загородное шоссе, 2Б","status":"yes","fuels_now":"92,95,95+,100,ДТ","dt_only":0,"conflict":null,"prices_now":{"100":{"p":100.7,"n":2,"t":"2026-10-11 02:11:30"},"92":{"p":69.1,"n":1,"t":"2026-10-11 02:11:30"},"95":{"p":74.9,"n":1,"t":"2026-10-11 17:29:52"}}}]
+```
+
+Per-station: `osm_id` (string), `name`, `brand`, `lat`, `lon`, `addr`, `status`, `fuels_now` (comma-joined string), `dt_only`, `conflict`, `prices_now` (map grade → `{p,n,t}`).
+
+---
+
 Loads stations inside map bounds. Returns a **flat JSON array** (not wrapped in an object).
 
 ### Example
@@ -546,9 +564,9 @@ Responses (observed):
 
 ## POST /api/events
 
-Create / view / delete a mark.
+Create / view / delete a mark. **Requires authorization** — an anonymous `sos` create returns `401 {"detail":"Unauthorized"}`.
 
-Observed: create returns `{"items":[]}`-style payload; `?mine=` GET uses the `items` wrapper.
+Observed: anonymous create → `401`; `?mine=` GET uses the `items` wrapper.
 
 Example bodies
 
