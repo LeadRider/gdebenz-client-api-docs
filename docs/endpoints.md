@@ -673,6 +673,14 @@ GET /api/comments/{osm_id}?fp={fingerprint}
 {"status":"yes","confirmations":10,"pricesNow":{...},"cvt":"23d19b9683fd373b1ff7e415","myMark":null}
 ```
 
+### cvt token flow
+
+The `cvt` (card visitor token) is a short-lived token bound to a specific station. The client stores it as `window._cvt = {osm, tok}` and:
+
+- only reuses it when `_cvt.osm` matches the station being acted on;
+- drops it when the response header `X-GB-Cached-At` indicates a cache older than **25 minutes** (`Date.now() - cachedAt <= 1500000`), or when the response was not cacheable (`var l = !i || c>0 && Date.now()-c<=15e5`);
+- sends it as a **body field** `cvt` in `POST` requests (`/api/price`, `/api/eco`, `/api/comments-onsite`, `POST /api/comments`), and as a **query param** `cvt` in `GET /api/comments/{osm_id}/recent`.
+
 ---
 
 ## GET /api/comments/{osm_id}/recent
