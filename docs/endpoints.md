@@ -850,6 +850,17 @@ Possible responses
 | 429 | Rate limit |
 | 422 | Validation error (missing required fields) |
 
+### Full-cycle observation (2026-10-11)
+
+With a freshly issued `vt` (from `GET /api/vt`), a valid `fp`, and all required fields, an anonymous vote was accepted:
+
+```
+POST /api/comments
+{"osm_id":"268902927","name":"Лукойл","lat":55.7838412,"lon":37.6228583,"status":"yes","text":"95, ДТ","fp":"test123","vt":"<vt>","vlat":55.75,"vlon":37.61}
+```
+
+Response: **`200 {"ok":true,"edit_grace_left":3599}`**. `edit_grace_left` is seconds remaining to edit the just-submitted vote (~3600 s = 1 h). No `cf`/Turnstile token was required in this case.
+
 ### Validation
 
 Required fields at schema level (FastAPI/Pydantic): `osm_id`, `name`, `lat`, `lon`, `status`, `text`.
