@@ -825,6 +825,14 @@ Example
 }
 ```
 
+### Response (observed)
+
+```json
+{"ok":true,"reports":4,"queued":false}
+```
+
+`reports` is the running count of reports for the station; `queued` is `true` when the report was queued for review instead of applied immediately. Anonymous `fp` is sufficient.
+
 ---
 
 ## POST /api/station-suggestions
@@ -854,6 +862,18 @@ Possible responses
 | 409 | Duplicate |
 | 429 | Too many requests |
 | 503 | Suggestions disabled |
+
+### Validation (observed)
+
+Schema requires `lat` and `lon`; a body without them returns **`422`** (`loc: ["body","lat"]`, `["body","lon"]`) before any duplicate/banned check.
+
+### Response (observed)
+
+```json
+{"ok":true,"id":16669,"status":"pending","has_dup":false,"candidates":[]}
+```
+
+`id` is the assigned suggestion id, `status` is `pending` on acceptance, `has_dup` flags a detected duplicate, `candidates` lists near matches. Anonymous `fp`/`visitor_id` is sufficient (no `cf`/`vt` required at this stage).
 
 ---
 
