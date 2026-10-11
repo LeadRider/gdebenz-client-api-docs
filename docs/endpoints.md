@@ -34,7 +34,7 @@ https://gdebenz.ru
 | GET | /api/nearby | Nearby stations |
 | GET | /api/views | Station view statistics |
 | GET | /api/trust | Trust information |
-| POST | /api/eco | Submit eco/parking report `{osm_id,cls,fp,vt,...}` |
+| POST | /api/eco | Submit eco/parking report `{osm_id,cls,fp,vt,...}` — 403 `cvt_required` without token |
 | POST | /api/eco/undo | Undo own eco mark `{osm_id,fp}` |
 | GET | /api/eco/{osm_id} | Eco state for station |
 | GET | /api/friends | Friends list / status (`?`+q, 404 = off) |
@@ -582,7 +582,7 @@ Example bodies
 
 ## POST /api/price
 
-Submit a fuel price for a station. Requires a valid `cvt` (card/visitor token) for the station.
+Submit a fuel price for a station. Requires a valid `cvt` (card/visitor token) for the station. An anonymous request without `cvt` returns **`403 {"detail":"cvt_required"}`** before price-range checks.
 
 ### Request
 
@@ -794,6 +794,10 @@ Possible responses
 
 Required fields at schema level (FastAPI/Pydantic): `osm_id`, `name`, `lat`, `lon`, `status`, `text`.
 A request missing them returns **`422`** (not `403`).
+
+### Validation
+
+A request that omits the required fields (`osm_id`, `name`, `lat`, `lon`, `status`, `text`) is rejected by FastAPI/Pydantic with **`422`** listing the missing `loc`s — e.g. a body with only `osm_id`/`status`/`detail`/`fp`/`vt`/`cvt` returns two errors for `lat` and `lon`. This happens before any auth/`cf`/`vt` check, so `422` ≠ authorization failure.
 
 ### Related comment endpoints
 
