@@ -190,7 +190,7 @@ Response: `{"results":[{name,sub,lat,lon,zoom}]}`.
 
 ## GET /api/city/live
 
-Returns live activity statistics for a city.
+Live map statistics for a viewport: number of stations marked today, in 24h, the latest mark timestamp and the last few marks. Requires `lat` and `lon`.
 
 ### Request
 
@@ -204,19 +204,22 @@ Parameters
 |------|------|
 | lat | float |
 | lon | float |
+| deg | float |
 
-Response fields
+Missing `lat`/`lon` → **`422`** (`loc: ["query","lat"]` / `["query","lon"]`). Coordinates are rounded and a `deg` viewport span is appended via **`301` redirect** (`location: /api/city/live?lat=55.75&lon=37.60&deg=0.35`) — follow redirects.
+
+### Response (observed)
+
+```json
+{"marked":840,"marks24":3934,"last_any":"2026-10-11 17:38:18","recent":[{"brand":"Лукойл","name":"Лукойл","at":"2026-10-11 17:38:18"}]}
+```
 
 | Field | Meaning |
 |-------|---------|
-| marked | total marked stations |
-| marks24 | marks in last 24h |
-| last_any | timestamp of last report |
-| recent | `[{brand,name,at}]` latest reports |
-
-```json
-{"marked":839,"marks24":3917,"last_any":"2026-10-11 16:25:14","recent":[{"brand":"Роснефть","name":"Роснефть","at":"2026-10-11 16:25:14"}]}
-```
+| marked | stations marked today |
+| marks24 | marks in the last 24h |
+| last_any | timestamp of latest mark |
+| recent | last marks `{brand,name,at}` |
 
 ---
 
@@ -448,7 +451,7 @@ Observed response fields (per station)
 
 ## GET /api/views
 
-Returns station view statistics. Response is a **map** `osm_id → count`.
+Returns station view statistics. Response is a **map** `osm_id → count`. With no known ids (or an unknown one) it returns an empty object `{}`.
 
 Example
 
@@ -461,6 +464,11 @@ Response
 ```json
 {"3811235156":165891}
 ```
+
+Notes (observed)
+
+- `?osm_id=` / `?osm=` are ignored — the recognized parameter is `ids` (comma-separated). An unrecognized/empty id set yields `{}` with `200`.
+- Counters are server-side per-station view totals, not per-visitor.
 
 ---
 
@@ -475,6 +483,11 @@ GET /api/trust
 ```
 
 **Observed: `404 {"detail":"Not Found"}`** — endpoint not currently active/exposed.
+
+Notes
+
+- The `trust` value actually surfaced to the client comes from `GET /api/comments/{osm_id}` (per-station `confidenceBase`/`trust`-style fields) rather than a standalone endpoint.
+- `/api/trust` may still return data when called with a valid session token; anonymous access is `404`.
 
 ---
 
@@ -512,7 +525,7 @@ Example
 GET /api/pwa
 ```
 
-**Observed: `404 {"detail":"Not Found"}`** — not currently exposed.
+**Observed: `404 {"detail":"Not Found"}`** — not currently exposed. The web manifest/service-worker config is served as static assets instead of this API route.
 
 ---
 
