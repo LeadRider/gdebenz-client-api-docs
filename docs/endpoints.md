@@ -35,8 +35,12 @@ https://gdebenz.ru
 | GET | /api/share | Share metadata |
 | GET | /api/share-snapshot | Share image snapshot |
 | GET | /api/pwa | Progressive Web App configuration |
-| GET | /api/px | Analytics endpoint |
+| POST | /api/px | Analytics/pageview beacon `{t,v,e}` (sendBeacon, keepalive) |
+| POST | /api/views | Batched view counters `{v:{osm:count}}` (sendBeacon, every 30s) |
 | GET | /api/rum | Real User Monitoring |
+| GET | /api/events | SOS/marks in bbox `?lat1,lon1,lat2,lon2&type=sos` |
+| GET | /api/events | Own marks `?mine=sos` |
+| POST | /api/events | Create SOS `{type:"sos",lat,lon,note}` / view `{view:id}` / delete `{del:id}` |
 | GET | /api/thanks | Thank status |
 | GET | /api/thanks/mine | User thank history |
 | GET | /api/station-suggestions/mine | User suggestions |
@@ -103,7 +107,7 @@ window.__RT
 
 ## GET /api/cfg
 
-Downloads runtime configuration.
+Downloads runtime configuration (`cache:"no-store"`, timeout 6 s). Exposes flags to `window.__cfg*`.
 
 ### Request
 
@@ -111,11 +115,23 @@ Downloads runtime configuration.
 GET /api/cfg
 ```
 
-Observed uses
+Observed fields
 
-- Feature flags
-- Client configuration
-- UI settings
+| Field | Meaning |
+|------|---------|
+| live | live mode enabled |
+| ct | counters/type |
+| su | UI enabled |
+| edit | edit mode |
+| ssd | server-side data |
+| vw | viewport windowing |
+| conf | confirmations |
+| w1pub | wave-1 public |
+| prices | price config |
+| wm | wall marks |
+| fr | friends |
+| pick | picker enabled |
+| rb | rollback |
 
 ---
 
@@ -306,14 +322,51 @@ GET /api/pwa
 
 ---
 
-## GET /api/px
+## POST /api/px
 
-Internal analytics endpoint.
+Pageview/impression beacon, fired once when a tracked element enters the viewport (IntersectionObserver threshold 0.5). Sent via `navigator.sendBeacon` (fallback: `POST` with `keepalive:true`).
 
-Example
+Example body
+
+```json
+{
+    "t":"gZKA2cBextyHguebu9YWRA",
+    "v":"<viewport fingerprint>",
+    "e":"<base36 timestamp + random nonce>"
+}
+```
+
+## POST /api/views
+
+Batched station view counters. Client accumulates per-`osm_id` counts in memory and flushes every 30 s via `sendBeacon`.
+
+Example body
+
+```json
+{ "v": { "268902927": 3, "268902930": 1 } }
+```
+
+## GET /api/events
+
+SOS / user marks.
+
+Example requests
 
 ```
-GET /api/px
+GET /api/events?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65&type=sos
+GET /api/events?mine=sos
+```
+
+## POST /api/events
+
+Create / view / delete a mark.
+
+Example bodies
+
+```json
+{ "type": "sos", "lat": 55.75, "lon": 37.61, "note": "..." }
+{ "view": 9101 }
+{ "del": 9101 }
 ```
 
 ---
