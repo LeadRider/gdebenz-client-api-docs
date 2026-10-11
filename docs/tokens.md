@@ -12,7 +12,7 @@ The API does not use user accounts or OAuth. Instead, it relies on several light
 |--------|----------|----------|---------|
 | VT | 30 minutes | JSON Body | Visitor validation |
 | RT | 30 minutes | HTTP Header | Report validation |
-| CVT | Unknown | JSON Body | Station-specific validation |
+| CVT | ~150 s (client cache) | JSON Body | Station-specific validation |
 | FP | Persistent | JSON Body | Anonymous device identifier |
 | CF | Short-lived | JSON Body | Cloudflare Turnstile verification |
 | gas_cid | Persistent | Local Storage | Client identifier |
@@ -189,6 +189,16 @@ Unlike VT, it belongs to a specific station.
 
 ---
 
+### Issuance
+
+The CVT is returned by the station-detail endpoint:
+
+```http
+GET /api/comments/{osm_id}?fp={fingerprint}
+```
+
+The `cvt` field is part of the JSON body (`..."cvt":"23d19b9683fd373b1ff7e415"`), not a separate token endpoint. It is re-issued on every detail fetch and cached client-side for `15e5` ms (150 s).
+
 ### Example
 
 ```javascript
@@ -205,7 +215,7 @@ window._cvt={
 | Field | Description |
 |--------|-------------|
 | osm | Station identifier |
-| tok | Validation token |
+| tok | Validation token (the `cvt` value from `/api/comments/{osm_id}`) |
 
 ---
 
@@ -231,7 +241,7 @@ window._cvt
 
 ### Usage
 
-Only included if available.
+Only included if the stored `osm` matches the target station. Attached to `/api/comments` and `/api/comments-onsite` bodies.
 
 Example
 
