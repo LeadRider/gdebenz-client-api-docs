@@ -714,11 +714,13 @@ Station detail with fuel status. Returns the `cvt` field used for voting.
 GET /api/comments/{osm_id}?fp={fingerprint}
 ```
 
-### Response
+### Response (observed, full)
 
 ```json
-{"status":"yes","confirmations":10,"pricesNow":{...},"cvt":"23d19b9683fd373b1ff7e415","myMark":null}
+{"status":"yes","confirmations":8,"svcFresh":true,"confirmationsFresh":4,"realCount":8,"svc":null,"updated":"2026-10-11 16:42:47","seeded":false,"views":201996,"fuelsNow":"","dtOnly":false,"pricesNow":{"95":{"p":74.79,"n":1,"t":"2026-10-09 05:01:23"}},"confidenceBase":0.9,"updatedSupport":"2026-10-11 12:42:53","freshConflict":null,"limited":false,"limits":null,"addr":"Олимпийский проспект 5с1, г. Москва","brand":"Лукойл","name":"Лукойл","lat":55.7838412,"lon":37.6228583,"eco":{"c":5,"n":2,"t":"2026-10-06 03:15:01","h":{"5":2}},"cvt":"afcbb2ec226df573a28b473a","myMark":null}
 ```
+
+Additional fields beyond the summary: `svcFresh`, `confirmationsFresh`, `realCount`, `updated`, `seeded`, `views`, `fuelsNow`, `dtOnly`, `confidenceBase`, `updatedSupport`, `freshConflict`, `limited`, `limits`, `eco`.
 
 ### cvt token flow
 
