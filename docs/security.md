@@ -560,12 +560,24 @@ All critical validation is expected to occur on the server.
 
 Because this documentation is based exclusively on the browser client:
 
-- Server validation logic is unknown.
+- Server validation logic is **partially observed** (see below); full backend implementation is unknown.
 - Token generation algorithms are unknown.
 - Database validation is unknown.
 - Internal moderation rules are unknown.
-- Rate-limiting implementation is unknown.
-- Anti-abuse heuristics are unknown.
+- Rate-limiting implementation is **partially observed** (documented `429` responses; no thresholds measured).
+- Anti-abuse heuristics are **partially observed** (geolocation/`cvt` gating; full heuristics unknown).
+
+### Observed server-side validation (2026-10-11)
+
+The following were confirmed by direct anonymous requests, showing where the server — not just the client — enforces checks:
+
+- FastAPI/Pydantic request schemas reject malformed bodies with **`422`** and a `loc` list before any auth/token check (e.g. `/api/comments`, `/api/station-suggestions`, `/api/station-suggestions/check`, `/api/city/live`).
+- `/api/price` and `/api/eco` require a card token: anonymous → **`403 {"detail":"cvt_required"}`**.
+- `/api/events` create and `/api/comments-onsite` require a session: anonymous → **`401 {"detail":"Unauthorized"}`**.
+- `/api/station-suggestions/resolve` validates only the URL host (`yandex.ru/maps`, `2gis.ru`); other hosts → **`400 {"detail":"bad_url"}`**.
+- Duplicate/banned detection for suggestions is server-side (`has_dup`, `candidates`, `banned`).
+
+These confirm that critical validation is server-enforced and do not rely on the client alone.
 
 ---
 
