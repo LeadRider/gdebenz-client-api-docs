@@ -137,23 +137,30 @@ Function
 getFingerprint()
 ```
 
-Generation process
+Generation process (exact, from bundle)
 
-1. Generate random gas_cid if missing
-2. Store in LocalStorage
-3. Create Canvas fingerprint
-4. Collect browser information
-5. Compute SHA-256 hash
+1. Read `localStorage.gas_cid`
+2. If missing, try IndexedDB store `kv`
+3. If still missing, generate `gas_cid` = 16 random bytes (128-bit) hex-encoded via `crypto.getRandomValues`
+4. If `gas_cid` matches `/^[a-f0-9]{16,64}$/`, persist it (localStorage + IndexedDB) and **return it directly** as the fingerprint
+5. Otherwise fall back to a canvas fingerprint hashed with SHA-256
 
-Collected information includes
+Important: the random `gas_cid` path is the normal case, so in practice `fp` is a 32-char hex string from 16 random bytes — it is **not** the canvas hash. The canvas/SHA-256 path only runs when `gas_cid` is absent or invalid.
 
-- navigator.platform
-- navigator.language
-- hardwareConcurrency
-- screen.width
-- screen.height
-- timezone
-- canvas rendering
+Canvas fallback input string (exact concatenation):
+
+```
+canvas.toDataURL("image/png")
+  + "|" + screen.width + "x" + screen.height
+  + "|" + navigator.language
+  + "|" + Intl.DateTimeFormat().resolvedOptions().timeZone
+```
+
+Canvas rendering (220x50):
+
+- fill `#1a1a2e`
+- green `#22c55e` bold 15px Arial text `ГдеБЕНЗ`
+- light-blue `rgba(100,160,255,.85)` 11px monospace text `navigator.platform + "|" + navigator.hardwareConcurrency`
 
 Hash algorithm
 
@@ -164,7 +171,7 @@ SHA-256
 Output
 
 ```
-32 hexadecimal characters
+32 hexadecimal characters (first 32 hex chars of the digest)
 ```
 
 Example
@@ -294,7 +301,33 @@ GEO_FRESH
 
 ## Vote Request
 
-Example payload
+Base payload (always sent):
+
+```json
+{
+    "osm_id":"268902927",
+    "name":"Газпромнефть",
+    "lat":55.75,
+    "lon":37.61,
+    "status":"yes",
+    "text":"",
+    "fp":"b41c2fd5f89cb1db94f174d527a84211",
+    "cf":"",
+    "vt":"2f8819c09b094bb48d4aa407"
+}
+```
+
+Conditionally added fields (from bundle):
+
+| Field | Condition | Meaning |
+|-------|-----------|---------|
+| `cvt` | `window._cvt.osm === osm_id` | Comment/onsite verification token |
+| `vlat`, `vlon` | geolocation available and precise (<= 0.3 km) | GPS verification coords |
+| `fc` | FC feature enabled (`1`), or `0` when station is not FC | Fuel-card flag |
+| `cash` | `wk && window._cashOn` | Cash-price flag |
+| `prices` | `v2base` enabled and station outside geofence | Fuel price object |
+
+Full example (all optional fields present):
 
 ```json
 {
@@ -309,9 +342,18 @@ Example payload
     "vt":"2f8819c09b094bb48d4aa407",
     "cvt":"9d55291b963b052d3567d04d",
     "vlat":55.75,
-    "vlon":37.61
+    "vlon":37.61,
+    "fc":1,
+    "cash":1
 }
 ```
+
+The POST uses a 15 s timeout (`v("/api/comments", 15000, {...})`). On `429`/`409` the client reads the JSON `detail` field to drive cooldown UI.
+
+Related endpoints:
+
+- `POST /api/comments-onsite` — body `{comment_id, osm_id, cvt}` (only when the visitor is within 0.3 km of the station)
+- `POST /api/comments-badges` — body `{items: [[comment_id, author_id], ...]}`
 
 ---
 
