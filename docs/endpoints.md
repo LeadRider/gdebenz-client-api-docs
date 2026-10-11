@@ -256,6 +256,10 @@ Fields
 | marks[].c | individual mark score |
 | marks[].on_site | marked on site |
 
+### POST /api/eco (observed 2026-10-11)
+
+Submit an eco mark. Body requires `cls` (eco class/score) — omitting it returns **`422`** (`loc:["body","cls"]`). With `cls` present but no valid `cvt`, returns **`403 {"detail":"cvt_required"}`**. Anonymous, no token → rejected before storage.
+
 ---
 
 ## GET /api/events
