@@ -510,6 +510,8 @@ Example body
 }
 ```
 
+Response: **`204 No Content`** (empty body).
+
 ## POST /api/views
 
 Batched station view counters. Client accumulates per-`osm_id` counts in memory and flushes every 30 s via `sendBeacon`.
@@ -518,6 +520,12 @@ Example body
 
 ```json
 { "v": { "268902927": 3, "268902930": 1 } }
+```
+
+Response:
+
+```json
+{"ok":true}
 ```
 
 ## GET /api/events
