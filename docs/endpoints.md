@@ -220,6 +220,59 @@ Response fields
 
 ---
 
+## GET /api/eco/{osm_id}
+
+Returns the eco-rating aggregate and recent marks for a station.
+
+### Request
+
+```
+GET /api/eco/{osm_id}
+```
+
+### Response
+
+```json
+{"eco":{"c":5,"n":1,"t":"2026-10-06 03:15:01","h":{"5":1}},"marks":[{"c":5,"t":"2026-10-06 03:15:01","on_site":true}]}
+```
+
+`eco` is `null` and `marks` empty when the station has no eco data:
+
+```json
+{"eco":null,"marks":[]}
+```
+
+Fields
+
+| Field | Meaning |
+|-------|---------|
+| eco.c | weighted eco score |
+| eco.n | number of marks |
+| eco.t | last mark timestamp |
+| eco.h | score histogram `{score: count}` |
+| marks[].c | individual mark score |
+| marks[].on_site | marked on site |
+
+---
+
+## GET /api/events
+
+Returns an events feed. Accepts optional map-bound query parameters; returns an empty array when nothing matches.
+
+### Request
+
+```
+GET /api/events
+```
+
+### Response
+
+```json
+[]
+```
+
+---
+
 ## GET /api/geoip
 
 Returns approximate location based on IP.
