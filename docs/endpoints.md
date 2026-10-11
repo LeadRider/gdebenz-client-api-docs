@@ -539,9 +539,16 @@ GET /api/events?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65&type=sos
 GET /api/events?mine=sos
 ```
 
+Responses (observed):
+
+- bbox query → `[]` (array of events)
+- `?mine=sos` → `{"items":[]}` (object wrapper)
+
 ## POST /api/events
 
 Create / view / delete a mark.
+
+Observed: create returns `{"items":[]}`-style payload; `?mine=` GET uses the `items` wrapper.
 
 Example bodies
 
