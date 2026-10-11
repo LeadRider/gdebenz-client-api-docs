@@ -615,6 +615,8 @@ Submit a fuel price for a station. Requires a valid `cvt` (card/visitor token) f
 
 `prices` keys are fuel grades (`92`, `95`, `95+`, `98`, `100`, `ДТ`); values are rubles per litre.
 
+`osm_id` **must be a string** — sending it as a JSON number returns **`422`** (`loc:["body","osm_id"]`, `"Input should be a valid string"`) before any `cvt`/range check.
+
 ### Responses
 
 | Code | Body | Meaning |
@@ -668,6 +670,17 @@ Observed metrics
 - Navigation performance
 
 **Observed: `404 {"detail":"Not Found"}`** — the `GET` form is not accepted. RUM is sent via **`POST /api/rum`** with a JSON metrics body; the server replies `{"ok":true}`.
+
+### POST /api/rum (observed 2026-10-11)
+
+```
+POST /api/rum
+Content-Type: application/json
+
+{"fcp":1250,"ttfb":120,"dl":800}
+```
+
+Response: **`200 {"ok":true}`**. Anonymous, no token required.
 
 ### Request
 
