@@ -90,10 +90,12 @@ GET /api/vt
 
 ```json
 {
-    "vt":"2f8819c09b094bb48d4aa407",
+    "vt":"5a57ca1e4120d0da4ba2bca2",
     "ttl":1800
 }
 ```
+
+- 24-char hex, TTL 1800 s (30 min).
 
 Runtime variable
 
@@ -117,9 +119,12 @@ GET /api/rt
 
 ```json
 {
-    "rt":"06b2295cbf9d79b7ed51490e"
+    "rt":"1bd7f6b15eb6c8b0cc7a1891",
+    "ttl":1800
 }
 ```
+
+- 24-char hex, TTL 1800 s (30 min). Same shape as `/api/vt`.
 
 Runtime variable
 
@@ -139,34 +144,34 @@ Downloads runtime configuration (`cache:"no-store"`, timeout 6 s). Exposes flags
 GET /api/cfg
 ```
 
-Observed fields
+Observed sample: `{"live":false,"ct":"","su":true,"edit":true,"rb":true,"ssd":true,"vw":true,"pick":true,"conf":true,"fr":true,"prices":{"show":true,"min":55.0,"max":250.0}}`
 
 | Field | Meaning |
 |------|---------|
-| live | live mode enabled |
-| ct | counters/type |
+| live | live mode enabled (currently `false`) |
+| ct | counters/type (empty) |
 | su | UI enabled |
 | edit | edit mode |
+| rb | rollback |
 | ssd | server-side data |
 | vw | viewport windowing |
-| conf | confirmations |
-| w1pub | wave-1 public |
-| prices | price config |
-| wm | wall marks |
-| fr | friends |
 | pick | picker enabled |
-| rb | rollback |
+| conf | confirmations |
+| fr | friends |
+| prices | price config `{show,min,max}` (rubles; 55–250) |
+| w1pub | wave-1 public (not present in sample) |
+| wm | wall marks (not present in sample) |
 
 ---
 
 ## GET /api/cities
 
-Searches available cities.
+Searches available cities by name.
 
 ### Request
 
 ```
-GET /api/cities?q=moscow
+GET /api/cities?q=моск
 ```
 
 Parameters
@@ -175,11 +180,17 @@ Parameters
 |------|------|
 | q | string |
 
+Response: `{"results":[{name,sub,lat,lon,zoom}]}`.
+
+```json
+{"results":[{"name":"Москва","sub":"Россия","lat":55.7558,"lon":37.6173,"zoom":13}]}
+```
+
 ---
 
 ## GET /api/city/live
 
-Returns live statistics for a city.
+Returns live activity statistics for a city.
 
 ### Request
 
@@ -194,6 +205,19 @@ Parameters
 | lat | float |
 | lon | float |
 
+Response fields
+
+| Field | Meaning |
+|-------|---------|
+| marked | total marked stations |
+| marks24 | marks in last 24h |
+| last_any | timestamp of last report |
+| recent | `[{brand,name,at}]` latest reports |
+
+```json
+{"marked":839,"marks24":3917,"last_any":"2026-10-11 16:25:14","recent":[{"brand":"Роснефть","name":"Роснефть","at":"2026-10-11 16:25:14"}]}
+```
+
 ---
 
 ## GET /api/geoip
@@ -206,11 +230,17 @@ Returns approximate location based on IP.
 GET /api/geoip
 ```
 
+Response: `{code,lat,lon,city,launch,slug}`.
+
+```json
+{"code":"RU","lat":51.7157,"lon":39.1606,"city":"Воронеж","launch":false,"slug":"voronezh"}
+```
+
 ---
 
 ## GET /api/reverse-city
 
-Reverse geocoding.
+Reverse geocoding (coords → city).
 
 ### Request
 
@@ -225,16 +255,22 @@ Parameters
 | lat | float |
 | lon | float |
 
+Response: `{city,slug}`.
+
+```json
+{"city":"Москва","slug":"moskva"}
+```
+
 ---
 
 ## GET /api/search
 
-Search stations.
+Search stations by brand/name. Returns an **object** `{"stations":[...]}`.
 
 ### Request
 
 ```
-GET /api/search?q=lukoil
+GET /api/search?q=лукойл
 ```
 
 Parameters
@@ -243,16 +279,19 @@ Parameters
 |------|------|
 | q | string |
 
+Per-station: `osm_id`, `brand`, `name`, `addr`, `lat`, `lon`, `distance_km` (null without origin), `status`.
+
 ---
 
 ## GET /api/stations
 
-Loads stations inside map bounds.
+Loads stations inside map bounds. Returns a **flat JSON array** (not wrapped in an object).
 
 ### Example
 
 ```
 GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65
+GET /api/stations?lat1=55.75&lon1=37.60&lat2=55.80&lon2=37.65&detail=1
 ```
 
 Parameters
@@ -263,12 +302,37 @@ Parameters
 | lon1 | float |
 | lat2 | float |
 | lon2 | float |
+| detail | flag | optional, `1` adds extended fields |
+
+Observed response fields (per station)
+
+| Field | Meaning |
+|-------|---------|
+| osm_id | OSM id or `usr_*` for user-added |
+| name / brand | display name and brand |
+| lat / lon | coordinates |
+| addr | address |
+| status | `yes` / `no` / `null` |
+| fuels_now | present fuels, comma-separated (`92,95,95+,100,ДТ`) |
+| dt_only | diesel-only flag |
+| conflict | conflicting reports |
+| prices_now | map of fuel → `{p,n,t}` (see below) |
+| svc | service flag (e.g. `only`) |
+| meta.f | fuels availability array (`dt`,`92`,`95`,`100`) |
+
+`prices_now` entry shape: `{"p":<price>,"n":<confirmations>,"t":"<YYYY-MM-DD HH:MM:SS>"}`.
+Fuel keys observed: `92`, `95`, `95+`, `98`, `100`, `ДТ`.
+
+### Errors
+
+- Requests with **more than 2 decimal places** in coordinates return `301 Moved Permanently` with a normalized `Location` (coordinates rounded to 2 decimals). Follow redirects.
+- Served behind `ddos-guard`; sets `__ddg1_..__ddg10_` cookies and `x-cache: MISS-IPC`.
 
 ---
 
 ## GET /api/nearby
 
-Returns nearby stations.
+Returns nearby stations. Response is an **object** `{"stations":[...]}`, unlike `/api/stations`.
 
 ### Example
 
@@ -284,16 +348,45 @@ Parameters
 | lon | float |
 | radius_km | float |
 
+Observed response fields (per station)
+
+| Field | Meaning |
+|-------|---------|
+| osm_id | OSM id or `usr_*` |
+| brand / name | display name and brand |
+| addr | address |
+| lat / lon | coordinates |
+| distance_km | distance from query point |
+| status | `yes` / `no` / `null` |
+| detail | human text, e.g. `"95, ДТ · Очередь до 15 мин"`, `"Заправка не работает"` |
+| fuels_now | present fuels |
+| confirmations | number of confirmations |
+| last_at | last report timestamp |
+| confidence_base | confidence score (0..1) |
+| meta.f | fuels availability array |
+
+### Notes
+
+- `/api/nearby` is an **availability** endpoint and generally does **not** include `prices_now`.
+- Coordinates must be given with at most 2 decimals, otherwise `301` redirect (rounded to 2 decimals).
+- Follow redirects (`-L` in curl) or the empty body / `HTTP 301` is observed.
+
 ---
 
 ## GET /api/views
 
-Returns station view statistics.
+Returns station view statistics. Response is a **map** `osm_id → count`.
 
 Example
 
 ```
-GET /api/views?ids=268902927
+GET /api/views?ids=3811235156
+```
+
+Response
+
+```json
+{"3811235156":165891}
 ```
 
 ---
@@ -307,6 +400,8 @@ Example
 ```
 GET /api/trust
 ```
+
+**Observed: `404 {"detail":"Not Found"}`** — endpoint not currently active/exposed.
 
 ---
 
@@ -343,6 +438,8 @@ Example
 ```
 GET /api/pwa
 ```
+
+**Observed: `404 {"detail":"Not Found"}`** — not currently exposed.
 
 ---
 
@@ -485,6 +582,17 @@ Possible responses
 | 403 | Region restricted |
 | 409 | Duplicate vote |
 | 429 | Rate limit |
+| 422 | Validation error (missing required fields) |
+
+### Validation
+
+Required fields at schema level (FastAPI/Pydantic): `osm_id`, `name`, `lat`, `lon`, `status`, `text`.
+A request missing them returns **`422`** (not `403`).
+
+### Related comment endpoints
+
+- `POST /api/comments-onsite` — body `{comment_id, osm_id, cvt}`. Requires authorization; anonymous call returns **`401 {"detail":"Unauthorized"}`**.
+- `POST /api/comments-badges` — body `{items:[[comment_id, author_id], ...]}`. Public. Response `{reliable:[], onsite:[], cos:{}, tiers:{}}`.
 
 ---
 

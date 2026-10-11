@@ -352,8 +352,18 @@ The POST uses a 15 s timeout (`v("/api/comments", 15000, {...})`). On `429`/`409
 
 Related endpoints:
 
-- `POST /api/comments-onsite` — body `{comment_id, osm_id, cvt}` (only when the visitor is within 0.3 km of the station)
-- `POST /api/comments-badges` — body `{items: [[comment_id, author_id], ...]}`
+- `POST /api/comments-onsite` — body `{comment_id, osm_id, cvt}` (only when the visitor is within 0.3 km of the station). Requires authorization: anonymous call returns **`401 {"detail":"Unauthorized"}`**, unlike the public `/api/comments`.
+- `POST /api/comments-badges` — body `{items: [[comment_id, author_id], ...]}`. Public; response `{reliable:[], onsite:[], cos:{}, tiers:{}}`.
+
+### Schema validation
+
+The vote schema (`/api/comments`) requires `osm_id`, `name`, `lat`, `lon`, `status`, `text`. Missing required fields produce **`422`** (FastAPI/Pydantic), which is distinct from the geographic **`403`**.
+
+### Infrastructure notes
+
+- Served behind **`ddos-guard`**; sets `__ddg8_`, `__ddg9_`, `__ddg10_` cookies; API responses carry `x-cache: BYPASS`.
+- CSP `connect-src` reveals a second API host: **`https://api.gdebenz.ru`**, plus CDN **`https://cdn.gdebenz.org`**.
+- Security headers: `x-frame-options: DENY`, HSTS, `permissions-policy` restricting geolocation to self.
 
 ---
 
