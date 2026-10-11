@@ -4,6 +4,7 @@ Reverse-engineered, client-side behavior specification of **https://gdebenz.ru**
 
 Based on DevTools inspection, network tracing and frontend bundle analysis.
 
+
 > ⚠️ **Disclaimer**
 >
 > This project is **not affiliated with GdeBenz**.
