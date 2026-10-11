@@ -21,6 +21,7 @@ https://gdebenz.ru
 | GET | `/api/cfg` | None | Client configuration | ✔ Observed |
 | GET | `/api/cities` | None | Search cities | ✔ Observed |
 | GET | `/api/city/live` | None | Live city statistics | ✔ Observed |
+| GET | `/api/comments/{osm_id}` | Fingerprint (optional) | Station detail; issues CVT | ✔ Observed |
 | GET | `/api/geoip` | None | GeoIP lookup | ✔ Observed |
 | GET | `/api/reverse-city` | None | Reverse geocoding | ✔ Observed |
 | GET | `/api/search` | None | Search stations | ✔ Observed |
@@ -53,6 +54,7 @@ https://gdebenz.ru
 | `/api/cfg` | ❌ | ❌ | ❌ | ❌ | ❌ |
 | `/api/cities` | ❌ | ❌ | ❌ | ❌ | ❌ |
 | `/api/city/live` | ❌ | ❌ | ❌ | ❌ | ✔ |
+| `/api/comments/{osm_id}` | ❌ | ❌ | Optional | ❌ | ❌ |
 | `/api/geoip` | ❌ | ❌ | ❌ | ❌ | ❌ |
 | `/api/reverse-city` | ❌ | ❌ | ❌ | ❌ | ✔ |
 | `/api/search` | ❌ | ❌ | ❌ | ❌ | ❌ |
