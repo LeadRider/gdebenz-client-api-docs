@@ -283,19 +283,9 @@ Observed response
 
 Status
 
-```
-200 OK
-```
+Anonymous request → **`404 {"detail":"Not Found"}`** (observed 2026-10-11). The endpoint is not exposed without a session token.
 
-Observed response
-
-```json
-{
-    "trust": {}
-}
-```
-
-Exact schema unknown.
+The earlier `{"trust": {}}` sample came from an authenticated/client-context call; the exact schema remains unknown.
 
 ---
 

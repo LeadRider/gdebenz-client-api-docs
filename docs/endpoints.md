@@ -37,7 +37,7 @@ https://gdebenz.ru
 | POST | /api/eco | Submit eco/parking report `{osm_id,cls,fp,vt,...}` — 403 `cvt_required` without token |
 | POST | /api/eco/undo | Undo own eco mark `{osm_id,fp}` |
 | GET | /api/eco/{osm_id} | Eco state for station |
-| GET | /api/friends | Friends list / status (`?`+q, 404 = off) |
+| GET | /api/friends | Friends list / status — anonymous **`401 {"detail":"unauthorized"}`** (auth required) |
 | GET | /api/share | Share metadata |
 | GET | /api/share-snapshot | Share image snapshot |
 | GET | /api/pwa | Progressive Web App configuration |
@@ -501,6 +501,8 @@ Example
 GET /api/share?net=telegram
 ```
 
+**Observed: `404 {"detail":"Not Found"}`** — not currently exposed (regardless of `net`).
+
 ---
 
 ## GET /api/share-snapshot
@@ -512,6 +514,8 @@ Example
 ```
 GET /api/share-snapshot
 ```
+
+**Observed: `404 {"detail":"Not Found"}`** — not currently exposed.
 
 ---
 
@@ -702,6 +706,14 @@ Example
 ```
 GET /api/thanks/mine?fp=visitor-id
 ```
+
+### Response (observed)
+
+```json
+{"total":0,"scope":"device"}
+```
+
+`total` is the count of thanks; `scope:"device"` indicates the history is keyed to the device fingerprint, not an account. No `fp` param was required for the anonymous/device scope.
 
 ---
 
