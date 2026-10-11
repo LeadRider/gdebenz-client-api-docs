@@ -615,7 +615,19 @@ Observed metrics
 - Timing
 - Navigation performance
 
-**Observed: `404 {"detail":"Not Found"}`** — endpoint not currently exposed. RUM beacons are sent via `POST`/`sendBeacon` instead; the `GET` form is not accepted.
+**Observed: `404 {"detail":"Not Found"}`** — the `GET` form is not accepted. RUM is sent via **`POST /api/rum`** with a JSON metrics body; the server replies `{"ok":true}`.
+
+### Request
+
+```json
+{"fcp":1250,"ttfb":120,"dl":800}
+```
+
+### Response
+
+```json
+{"ok":true}
+```
 
 ---
 
@@ -750,6 +762,12 @@ A request missing them returns **`422`** (not `403`).
 
 - `POST /api/comments-onsite` — body `{comment_id, osm_id, cvt}`. Requires authorization; anonymous call returns **`401 {"detail":"Unauthorized"}`**.
 - `POST /api/comments-badges` — body `{items:["<osm_id>", ...]}` (array of **string** ids). Public. Response `{reliable:[], onsite:[], cos:{}, tiers:{}}`. Passing objects returns `500`.
+
+  Observed populated response (badges auto-fetched with each comments request):
+
+  ```json
+  {"reliable":[6],"onsite":[],"cos":{"6":{"lvl":1,"streak":5,"color":"graphite","frame":"thin","badge":"1"}},"tiers":{"6":1}}
+  ```
 
 ---
 
