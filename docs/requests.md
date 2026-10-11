@@ -407,13 +407,14 @@ Uses the same payload as the suggestion endpoint.
 
 ```http
 POST /api/station-suggestions/resolve
+Content-Type: application/json
+
+{"url":"https://yandex.ru/maps/213/moscow/?ll=37.6%2C55.7"}
 ```
 
-Internal / moderator endpoint used to resolve a pending station suggestion.
+Public endpoint that resolves a Yandex Maps / 2GIS link into coordinates. Returns `{"ok":true,"lat":..,"lon":..,"approx":bool}`, or `{"ok":false}` when a recognized host yields no coordinates. Unrecognized hosts return `400 {"detail":"bad_url"}`.
 
-Request body not observed in public traffic. Likely carries a suggestion identifier and an accept/reject decision.
-
-See [Endpoints](endpoints.md) for details.
+See [Endpoints](endpoints.md#post-apistation-suggestionsresolve) for details.
 
 ---
 

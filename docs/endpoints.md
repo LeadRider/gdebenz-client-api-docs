@@ -666,37 +666,52 @@ Purpose
 
 ## POST /api/station-suggestions/resolve
 
-Internal / moderator endpoint used to resolve a pending station suggestion.
+Public endpoint that resolves a map link (Yandex Maps / 2GIS) into geographic coordinates. Used by the station-suggestion UI so the user can paste a map URL instead of entering coordinates manually.
 
 ### Request
 
 ```http
 POST /api/station-suggestions/resolve
+Content-Type: application/json
+
+{"url":"https://yandex.ru/maps/213/moscow/?ll=37.6%2C55.7"}
 ```
 
-Referenced in the client bundle, but no user-facing UI flow was observed invoking it during normal operation.
+The `url` field is required. Accepted hosts: `yandex.ru/maps`, `2gis.ru`. Other hosts (e.g. `openstreetmap.org`, `gdebenz.ru`) return **`400 {"detail":"bad_url"}`**.
 
-### Request Body
+### Resolution behavior
 
-Not observed in traffic.
+Coordinates are parsed from the URL parameters.
 
-Based on the surrounding suggestion layer, it most likely carries a suggestion identifier and a resolution decision (accept / reject), possibly alongside a moderator token.
+| URL pattern | Result | `approx` |
+|-------------|--------|----------|
+| `yandex.ru/maps/?pt=lon,lat` | `lat`,`lon` from `pt` | `false` |
+| `yandex.ru/maps/<...>?ll=lon%2Clat` | `lat`,`lon` from `ll` (map viewport center) | `true` |
+| `yandex.ru/maps/-/<short-id>` | resolves the short link server-side | `true` |
+| `2gis.ru/...?m=lon%2Clat%2Fzoom` | `lat`,`lon` from `m` | `true` |
+
+`approx` is `true` when only a viewport/center coordinate is available (not a precise point), and `false` when the URL carries an exact point (`pt`).
 
 ### Authentication
 
-Unknown.
-
-If it is a moderator-only endpoint it likely requires a privileged token rather than the anonymous `fp` / `vt` / `rt` set used by public mutation endpoints.
+Anonymous — the `fp` / `vt` / `rt` token set is sufficient. No moderator token required.
 
 ### Response
 
-Not observed.
+```json
+{"ok": true, "lat": 55.7, "lon": 37.6, "approx": true}
+```
+
+`ok` is `false` when a recognized host is given but no coordinates can be extracted:
+
+```json
+{"ok": false}
+```
 
 ### Notes
 
-- Marked as an internal endpoint in the client code.
-- Server behavior cannot be determined from public client-side inspection alone.
-- Listed here for completeness of the discovered endpoint surface.
+- Despite being described as "internal" in earlier revisions, the endpoint is publicly reachable and validates only the URL host.
+- Observed 2026-10-11 against `https://gdebenz.ru`.
 
 ---
 

@@ -40,7 +40,7 @@ https://gdebenz.ru
 | POST | `/api/station-not-here` | RT + Fingerprint | Report missing station | ✔ Observed |
 | POST | `/api/station-suggestions` | Fingerprint | Submit station suggestion | ✔ Observed |
 | POST | `/api/station-suggestions/check` | Fingerprint | Validate suggestion | ✔ Observed |
-| POST | `/api/station-suggestions/resolve` | Unknown | Resolve suggestion | ✔ Observed |
+| POST | `/api/station-suggestions/resolve` | `{"url":"<map-link>"}` | Resolve map link to coordinates | ✔ Observed |
 
 ---
 
@@ -72,7 +72,7 @@ https://gdebenz.ru
 | `/api/station-not-here` | ❌ | ✔ | ✔ | ❌ | ❌ |
 | `/api/station-suggestions` | ❌ | ❌ | ✔ | ❌ | ✔ |
 | `/api/station-suggestions/check` | ❌ | ❌ | ✔ | ❌ | ✔ |
-| `/api/station-suggestions/resolve` | Unknown | Unknown | Unknown | Unknown | Unknown |
+| `/api/station-suggestions/resolve` | ❌ | ❌ | ✔ | ❌ | ❌ |
 
 ---
 
