@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://gdebenz.ru"
+OPENVAN_URL = "https://openvan.camp/api/fuel/prices"
 
 STATUS = {
     "yes": "есть топливо",
@@ -33,6 +34,33 @@ def fetch(path, params, timeout=15):
 def nearby(lat, lon, radius_km=20):
     data = fetch("/api/nearby", {"lat": lat, "lon": lon, "radius_km": radius_km})
     return data.get("stations", [])
+
+
+def openvan_prices(timeout=15):
+    req = urllib.request.Request(
+        OPENVAN_URL, headers={"User-Agent": "gdebenz-docs-fuel-nearby/1.0"}
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if not data.get("success"):
+        return {}
+    ru = (data.get("data") or {}).get("RU")
+    if not ru:
+        return {}
+    prices = ru.get("prices") or {}
+    mapping = {
+        "92": "gasoline_regular",
+        "95": "gasoline",
+        "98": "gasoline_super",
+        "100": "premium",
+        "diesel": "diesel",
+    }
+    out = {}
+    for our_key, api_key in mapping.items():
+        value = prices.get(api_key)
+        if value is not None:
+            out[our_key] = value
+    return out
 
 
 def prices(station):
@@ -72,8 +100,26 @@ def main():
     ap.add_argument("--radius", type=float, default=20, help="radius_km (default 20)")
     ap.add_argument("--limit", type=int, default=20, help="max stations to show")
     ap.add_argument("--prices", action="store_true", help="also show fuel prices")
+    ap.add_argument("--openvan", action="store_true", help="show average RU prices from openvan.camp")
     ap.add_argument("--json", action="store_true", help="raw JSON output")
     args = ap.parse_args()
+
+    if args.openvan:
+        try:
+            ov = openvan_prices()
+        except Exception as e:  # noqa: BLE001
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(ov, ensure_ascii=False, indent=2))
+            return 0
+        if not ov:
+            print("Нет данных openvan.camp.")
+            return 0
+        print("Средние цены по России (openvan.camp):")
+        for fuel, price in ov.items():
+            print(f"  {fuel}: {price}")
+        return 0
 
     try:
         stations = nearby(args.lat, args.lon, args.radius)
