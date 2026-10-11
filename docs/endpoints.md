@@ -1007,7 +1007,7 @@ Anonymous — the `fp` / `vt` / `rt` token set is sufficient. No moderator token
 |------|-------------|
 | 200 | Success |
 | 400 | Invalid request |
-| 401 | Unauthorized (not observed) |
+| 401 | Unauthorized (observed: `/api/friends`, `/api/events` POST, `/api/comments-onsite`) |
 | 403 | Forbidden |
 | 404 | Not found |
 | 409 | Conflict |
