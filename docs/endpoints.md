@@ -332,7 +332,9 @@ Parameters
 |------|------|
 | q | string |
 
-Per-station: `osm_id`, `brand`, `name`, `addr`, `lat`, `lon`, `distance_km` (null without origin), `status`.
+Per-station: `osm_id`, `brand`, `name`, `addr`, `lat`, `lon`, `distance_km` (null without origin), `status`. Note `osm_id` may be a **string** user-submitted id (`usr_...`) rather than a numeric OSM id.
+
+> Non-ASCII `q` must be percent-encoded. A raw UTF-8 query string yields `400 Invalid HTTP request received` (uvicorn); use `curl -G --data-urlencode 'q=лукойл'`.
 
 ---
 
