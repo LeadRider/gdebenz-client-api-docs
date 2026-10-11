@@ -28,7 +28,7 @@ Some endpoints may return an empty body.
 | 201 | Resource created |
 | 204 | No content |
 | 400 | Invalid request |
-| 401 | Unauthorized (not observed) |
+| 401 | Unauthorized |
 | 403 | Forbidden |
 | 404 | Resource not found |
 | 405 | Method not allowed |
@@ -111,9 +111,21 @@ Example
 
 ## 401 Unauthorized
 
-No authenticated endpoints were discovered.
+Returned when an endpoint requires authorization and the caller is anonymous.
 
-This status has not been observed.
+Observed on
+
+```http
+POST /api/comments-onsite
+```
+
+Anonymous call with a valid body (`{comment_id, osm_id, cvt}`, `osm_id` as a **string**) returns:
+
+```json
+{"detail":"Unauthorized"}
+```
+
+This endpoint additionally requires the visitor to be within 0.3 km of the station; a `cvt` whose `osm` does not match is rejected.
 
 ---
 
