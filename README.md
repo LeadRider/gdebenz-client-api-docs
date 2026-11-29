@@ -1,6 +1,6 @@
 # GdeBenz Client API Documentation
 
-Reverse-engineered, client-side behavior specification of **https://gdebenz.ru** — a real-time fuel-station availability map.
+Reverse-engineered, client-side behavior specification of **https://gdebenz.ru** - a real-time fuel-station availability map.
 
 Based on DevTools inspection, network tracing and frontend bundle analysis.
 
