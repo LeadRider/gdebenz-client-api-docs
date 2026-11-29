@@ -6,6 +6,26 @@ This project follows the principles of Keep a Changelog and Semantic Versioning 
 
 ---
 
+## [1.2.0] - 2026-11-29
+
+### API Sync
+
+Re-checked the documented endpoints against the live `https://gdebenz.ru` API (`tools/check_endpoints.py`: 14/14 passed).
+
+---
+
+### Added
+
+- Documentation index and repository structure in `README.md` now include `chats.md`, `config.md`, `prices.md`, `routing.md` and `trust-eco.md`.
+
+### Changed
+
+#### Endpoints
+
+- `GET /api/nearby`: documented top-level `updated` field and the `meta` object (`{"f": [...]}`) per station.
+
+---
+
 ## [1.1.0] - 2026-09-29
 
 ### Documentation Refinement

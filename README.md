@@ -307,7 +307,9 @@ Not:
 | [`architecture.md`](docs/architecture.md) | System and layer architecture |
 | [`authentication.md`](docs/authentication.md) | Anonymous auth and token flow |
 | [`changelog.md`](docs/changelog.md) | Version history |
+| [`chats.md`](docs/chats.md) | Driver chat system (city, brand, road channels) |
 | [`client-behavior.md`](docs/client-behavior.md) | Observed client runtime behavior |
+| [`config.md`](docs/config.md) | Client feature-flag configuration (`/api/cfg`) |
 | [`constants.md`](docs/constants.md) | Frontend constants and enums |
 | [`data-models.md`](docs/data-models.md) | Payload and data model reference |
 | [`endpoints.md`](docs/endpoints.md) | Full endpoint reference |
@@ -319,14 +321,17 @@ Not:
 | [`network-flow.md`](docs/network-flow.md) | Request lifecycle and sequencing |
 | [`objects.md`](docs/objects.md) | Domain object reference |
 | [`polling-behavior.md`](docs/polling-behavior.md) | Polling loop characteristics |
+| [`prices.md`](docs/prices.md) | Fuel price submission (`/api/price`) |
 | [`reliability.md`](docs/reliability.md) | Failure modes and stability notes |
 | [`requests.md`](docs/requests.md) | Request payload reference |
 | [`responses.md`](docs/responses.md) | Response format reference |
 | [`reverse-engineering.md`](docs/reverse-engineering.md) | Methodology and findings |
+| [`routing.md`](docs/routing.md) | Route building and routing providers |
 | [`security.md`](docs/security.md) | Protection mechanisms |
 | [`state.md`](docs/state.md) | Runtime state variables |
 | [`storage.md`](docs/storage.md) | Browser storage keys |
 | [`tokens.md`](docs/tokens.md) | Token reference |
+| [`trust-eco.md`](docs/trust-eco.md) | Trust badges and eco contribution system |
 
 ---
 
@@ -341,7 +346,9 @@ Not:
     ├── architecture.md
     ├── authentication.md
     ├── changelog.md
+    ├── chats.md
     ├── client-behavior.md
+    ├── config.md
     ├── constants.md
     ├── data-models.md
     ├── endpoints.md
@@ -353,14 +360,17 @@ Not:
     ├── network-flow.md
     ├── objects.md
     ├── polling-behavior.md
+    ├── prices.md
     ├── reliability.md
     ├── requests.md
     ├── responses.md
     ├── reverse-engineering.md
+    ├── routing.md
     ├── security.md
     ├── state.md
     ├── storage.md
-    └── tokens.md
+    ├── tokens.md
+    └── trust-eco.md
 ```
 
 ---

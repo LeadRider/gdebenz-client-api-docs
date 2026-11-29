@@ -461,7 +461,9 @@ Observed response fields (per station)
 | confirmations | number of confirmations |
 | last_at | last report timestamp |
 | confidence_base | confidence score (0..1) |
-| meta.f | fuels availability array |
+| meta | object, e.g. `{"f":["dt","92","95"]}` (`f` = fuel types array) |
+
+Top-level response fields: `stations` (array) and `updated` (server timestamp, `YYYY-MM-DD HH:MM:SS`).
 
 ### Notes
 
