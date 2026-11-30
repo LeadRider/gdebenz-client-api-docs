@@ -1,18 +1,17 @@
 # Security Policy
 
-## Supported Versions
+> [!NOTE]
+> This repository contains **API documentation only** (no executable code), so traditional software vulnerabilities do not apply.
 
-Since this repository contains API documentation rather than executable code, security vulnerabilities related to software execution do not apply. However, we still care about the security and accuracy of our documentation.
+## Reporting an Issue
 
-| Version | Supported          |
-| ------- | ------------------ |
-| latest  | :white_check_mark: |
+If you notice any accidentally exposed sensitive data (such as tokens, API keys, or private endpoints) or critical inaccuracies:
 
-## Reporting a Vulnerability
+> [!IMPORTANT]
+> **Please do not open a public Issue** for sensitive security concerns.
 
-If you find any security issues, outdated sensitive data (like leaked credentials or tokens), or inaccuracies in the documentation, please report them responsibly:
+Instead, report it privately by reaching out directly to the repository maintainer via their [GitHub profile](https://github.com/LeadRider).
 
-- **Do not** open a public GitHub issue for sensitive security vulnerabilities.
-- Instead, please contact us by opening a private discussion or reaching out directly to the repository maintainer.
+---
 
-We appreciate your help in keeping this documentation safe and accurate!
+*Thank you for helping keep this documentation safe and accurate!*
