@@ -1,17 +1,5 @@
 # Security Policy
 
-> [!NOTE]
-> This repository contains **API documentation only** (no executable code), so traditional software vulnerabilities do not apply.
+This repository contains **API documentation only** (no executable code). 
 
-## Reporting an Issue
-
-If you notice any accidentally exposed sensitive data (such as tokens, API keys, or private endpoints) or critical inaccuracies:
-
-> [!IMPORTANT]
-> **Please do not open a public Issue** for sensitive security concerns.
-
-Instead, report it privately by reaching out directly to the repository maintainer via their [GitHub profile](https://github.com/LeadRider).
-
----
-
-*Thank you for helping keep this documentation safe and accurate!*
+If you find any leaked credentials, private endpoints, or security issues, please **do not open a public issue** — contact [@LeadRider](https://github.com/LeadRider) directly.
