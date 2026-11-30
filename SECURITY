@@ -1,1 +1,18 @@
-1
+# Security Policy
+
+## Supported Versions
+
+Since this repository contains API documentation rather than executable code, security vulnerabilities related to software execution do not apply. However, we still care about the security and accuracy of our documentation.
+
+| Version | Supported          |
+| ------- | ------------------ |
+| latest  | :white_check_mark: |
+
+## Reporting a Vulnerability
+
+If you find any security issues, outdated sensitive data (like leaked credentials or tokens), or inaccuracies in the documentation, please report them responsibly:
+
+- **Do not** open a public GitHub issue for sensitive security vulnerabilities.
+- Instead, please contact us by opening a private discussion or reaching out directly to the repository maintainer.
+
+We appreciate your help in keeping this documentation safe and accurate!
