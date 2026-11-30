@@ -70,7 +70,7 @@ There is **no user authentication**. The system relies on the following:
 - Generated via `getFingerprint()`
 - Sent on every mutation endpoint as `fp: "<fingerprint>"`
 
-### 2. Runtime Token — VT
+### 2. Runtime Token - VT
 
 ```http
 GET /api/vt
@@ -78,7 +78,7 @@ GET /api/vt
 
 | Property | Value |
 |---|---|
-| Response time | 0.5s – 9s |
+| Response time | 0.5s - 9s |
 | Reliability | intermittent `504 Gateway Timeout` |
 | Frontend | retries implicitly |
 | Required for | voting |
@@ -96,7 +96,7 @@ Response:
 > ❌ Can block the voting flow if not cached.
 > ✔ Must be **reused**, not re-fetched per request.
 
-### 3. Runtime Token — RT
+### 3. Runtime Token - RT
 
 ```http
 GET /api/rt
