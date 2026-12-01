@@ -12,9 +12,8 @@ Supported Versions
 
 Security reports are accepted for the latest version of the repository available on the "main" branch.
 
-Version| Security Support
-Latest ("main")| Supported
-Older revisions| Not supported
+- Latest ("main"): Supported
+- Older revisions: Not supported
 
 Reporting a Vulnerability
 
@@ -118,6 +117,8 @@ The documented endpoints and behaviors may change without notice.
 The maintainers make no guarantees regarding the availability, reliability, correctness, or security of the third-party service or its API.
 
 The maintainers are not responsible for misuse of the information provided in this repository.
+
+---
 
 Last Updated: December 2026
 
